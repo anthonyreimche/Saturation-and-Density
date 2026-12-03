@@ -1,6 +1,6 @@
 # Saturation & Density
 
-A Safelight extension for colour that gets denser as it gets more saturated, not just brighter and louder. It ports the saturation side of darktable's color balance rgb module and adds colour slices of its own.
+A Safelight extension for colour that gets denser as it gets more saturated, not just brighter and louder. It works on saturation, chroma, vibrance and brilliance by tone, and adds colour slices of its own.
 
 ## What it does
 
@@ -9,13 +9,13 @@ The panel has a Presets menu and four tabs (Global, Tones, Slices, Masks).
 - **Global**: Chroma, Vibrance, Saturation and Brilliance for the whole image.
 - **Tones**: the same Chroma, Saturation and Brilliance, separately for Shadows, Midtones and Highlights.
 - **Slices**: Red, Yellow, Green, Cyan, Blue, Magenta and Skin, each with Hue (degrees), Chroma, Saturation and Brilliance. A dot marks a slice you have changed. With every slice at zero the result is identical to the tabs above.
-- **Masks**: the saturation formula, the shadows and highlights fall-off, the mask grey fulcrum and the white fulcrum.
+- **Masks**: the saturation formula, the shadows and highlights fall-off (Fall-off), and the mask grey fulcrum and white fulcrum (Fulcrum).
 
 The three effects differ:
 
 - **Chroma** adds or removes colour at constant luminance (additive).
 - **Saturation** is subtractive: colours get denser and darker as they saturate.
-- **Brilliance** brightens or darkens colours relative to greys.
+- **Brilliance** brightens or darkens at constant saturation, greys as well as colours. At -100 the image (or the tone or slice it acts on) goes to black.
 - **Vibrance** boosts low-chroma colours more than colours that are already colourful.
 
 ### The two formulas
@@ -24,8 +24,8 @@ Saturation and Brilliance rotate each colour in a lightness and chroma plane. **
 
 ## Things to know
 
-- The extension runs in Safelight's scene-linear phase. Unless the display transform sets `skipToneShoulder`, it sees highlights that the tone shoulder has already rolled off, so results on bright highlights differ from darktable's.
-- The first nudge of any control turns on gamut mapping, which can shift very saturated colours a little. darktable does the same while its module is on.
+- The extension runs in Safelight's scene-linear phase. Unless the display transform sets `skipToneShoulder`, it sees highlights that the tone shoulder has already rolled off, so it acts on bright highlights after they have been compressed.
+- The first nudge of any control turns on gamut mapping, which can shift very saturated colours a little.
 
 ## Credits
 

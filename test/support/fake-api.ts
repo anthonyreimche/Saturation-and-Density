@@ -127,7 +127,7 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
   function Slider(props: SliderProps) {
     const id = React.useRef(nextSlider++).current;
     sliderProps.set(id, props);
-    return React.createElement("div", { "data-slider": id }, `${props.label} ${props.value}`);
+    return React.createElement("div", { "data-slider": id, title: props.title }, `${props.label} ${props.value}`);
   }
 
   // The develop state the extension reads, over the same bag.
@@ -228,7 +228,7 @@ const ui = {
       props.placeholder !== undefined ? e("option", { value: "" }, props.placeholder) : null,
       ...(props.options ?? []).map((o) => e("option", { key: o.value, value: o.value }, o.label)),
     ),
-  Stack: (props: StackProps) => e("div", null, props.children),
+  Stack: (props: StackProps) => e("div", { "data-gap": props.gap, style: props.style }, props.children),
   Toggle: (props: ToggleProps) =>
     e(
       "label",

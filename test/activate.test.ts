@@ -32,6 +32,15 @@ describe("activate", () => {
     expect(manifest.license).toBe("GPL-3.0-or-later");
   });
 
+  it("needs the core that gives Slider its tooltip and disabled state", () => {
+    expect(manifest.minAppVersion).toBe("3.2.9");
+  });
+
+  it("never names another program in the manifest or the package", () => {
+    const text = [manifest.description, ...manifest.keywords, pkg.description].join(" ");
+    expect(text).not.toMatch(/darktable|ansel|color balance rgb/i);
+  });
+
   it("registers the panel", () => {
     const rig = fakeApi();
     activate(rig.api);

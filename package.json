@@ -1,8 +1,8 @@
 {
   "name": "safelight-saturation-density",
   "private": true,
-  "version": "1.0.2",
-  "description": "Saturation & Density extension for Safelight: a port of darktable's color balance rgb saturation tools (chroma, vibrance, perceptual saturation and brilliance) plus colour slices.",
+  "version": "1.0.3",
+  "description": "Saturation & Density extension for Safelight: chroma, vibrance, perceptual saturation and brilliance by tone, plus colour slices.",
   "type": "module",
   "scripts": {
     "build": "vite build",

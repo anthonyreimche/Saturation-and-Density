@@ -43,6 +43,7 @@ import {
   jzazbzToXyz,
   lmsToYrg,
   lookupGamut,
+  map3,
   softClip,
   ucsBrightness,
   ucsJchToXyY,
@@ -261,12 +262,7 @@ export const SLICE_GATE: readonly [number, number] = [0.004, 0.025];
  *  over [0], [1], falls over [2], [3]) relative to the skin colour's chroma. */
 export const SKIN_HUE_HALF_WIDTH = (30 * Math.PI) / 180;
 export const SKIN_CHROMA: number = rec709HueChroma(SKIN_COLOUR).chroma;
-export const SKIN_BAND: readonly [number, number, number, number] = [0.2, 0.5, 1.8, 3].map((k) => k * SKIN_CHROMA) as unknown as [
-  number,
-  number,
-  number,
-  number,
-];
+export const SKIN_BAND: readonly [number, number, number, number] = [0.2 * SKIN_CHROMA, 0.5 * SKIN_CHROMA, 1.8 * SKIN_CHROMA, 3 * SKIN_CHROMA];
 
 export function smoothstep(e0: number, e1: number, x: number): number {
   const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1);
@@ -365,11 +361,11 @@ function gradingDetour(ych: Ych, op: Vec3, d: Derived): Vec3 {
   const grading = apply3(LMS_TO_GRADING, yrgToLms(ychToYrg(ych)));
   const [alpha, , beta] = op;
   const slope = (1 - beta) * (1 - alpha + alpha) + beta;
-  const rgb = grading.map((v) => {
+  const rgb = map3(grading, (v) => {
     const x = v * slope;
     const sign = x < 0 ? -1 : 1;
     return dtVectorPow1(Math.abs(x) / d.whiteFulcrum) * sign * d.whiteFulcrum;
-  }) as unknown as Vec3;
+  });
   const yrg = lmsToYrg(apply3(GRADING_TO_LMS, rgb));
   const Y = Math.max(yrg[0] / d.whiteFulcrum, 0) * d.whiteFulcrum;
   return apply3(LMS_TO_XYZ_D65, yrgToLms([Y, yrg[1], yrg[2]]));

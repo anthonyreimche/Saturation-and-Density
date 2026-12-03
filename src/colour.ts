@@ -21,6 +21,8 @@ export function apply3(m: Mat3, v: Vec3): Vec3 {
   ];
 }
 
+export const map3 = (v: Vec3, f: (x: number) => number): Vec3 => [f(v[0]), f(v[1]), f(v[2])];
+
 export function mul3(a: Mat3, b: Mat3): Mat3 {
   const out: number[] = [];
   for (let i = 0; i < 3; i++) {
@@ -158,7 +160,7 @@ export function gamutCheckYrg(ych: Ych): void {
 /** The working RGB's Yrg hue (radians) and chroma, as process() reads them
  *  ahead of every change. */
 export function workingHueChroma(rgb: Vec3): { hue: number; chroma: number } {
-  const ych = yrgToYch(lmsToYrg(apply3(WORKING_TO_LMS, rgb.map((v) => Math.max(v, 0)) as unknown as Vec3)));
+  const ych = yrgToYch(lmsToYrg(apply3(WORKING_TO_LMS, map3(rgb, (v) => Math.max(v, 0)))));
   return { hue: Math.atan2(ych[3], ych[2]), chroma: ych[1] };
 }
 
@@ -206,7 +208,7 @@ export function jzPq(lms: number): number {
 
 export function xyzToJzazbz(xyz: Vec3): Vec3 {
   const xp: Vec3 = [JZ_B * xyz[0] - (JZ_B - 1) * xyz[2], JZ_G * xyz[1] - (JZ_G - 1) * xyz[0], xyz[2]];
-  const lms = apply3(JZ_M, xp).map(jzPq) as unknown as Vec3;
+  const lms = map3(apply3(JZ_M, xp), jzPq);
   const iab = apply3(JZ_A, lms);
   return [Math.max(((1 + JZ_D) * iab[0]) / (1 + JZ_D * iab[0]) - JZ_D0, 0), iab[1], iab[2]];
 }
@@ -214,11 +216,11 @@ export function xyzToJzazbz(xyz: Vec3): Vec3 {
 export function jzazbzToXyz(jab: Vec3): Vec3 {
   let iz = jab[0] + JZ_D0;
   iz = Math.max(iz / (1 + JZ_D - JZ_D * iz), 0);
-  const lms = apply3(JZ_AI, [iz, jab[1], jab[2]]).map((v) => {
+  const lms = map3(apply3(JZ_AI, [iz, jab[1], jab[2]]), (v) => {
     const pq = Math.pow(Math.max(v, 0), 1 / JZ_P);
     const x = Math.max((JZ_C1 - pq) / (JZ_C3 * pq - JZ_C2), 0);
     return 10000 * Math.pow(x, 1 / JZ_N);
-  }) as unknown as Vec3;
+  });
   const xp = apply3(JZ_MI, lms);
   const X = (xp[0] + (JZ_B - 1) * xp[2]) / JZ_B;
   return [X, (xp[1] + (JZ_G - 1) * X) / JZ_G, xp[2]];

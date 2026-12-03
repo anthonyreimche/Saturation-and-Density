@@ -1,6 +1,9 @@
 // The panel over the photo's bag: presets, the four tabs and their sliders,
 // the slice picker, the masks tab, reset, and the mask registration.
 
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { activate } from "../src/index";
@@ -67,10 +70,11 @@ describe("tabs", () => {
     for (const name of SLICE_NAMES) expect(screen.getByRole("button", { name: new RegExp(`^${name}`, "i") })).toBeTruthy();
   });
 
-  it("Masks shows the four mask sliders and the formula", () => {
+  it("Masks shows the formula, then the fall-offs and fulcrums under their own headings", () => {
     const { labels, tab } = setup();
     tab("Masks");
-    expect(labels()).toEqual(["Shadows fall-off", "Highlights fall-off", "Mask grey fulcrum", "White fulcrum"]);
+    expect(labels()).toEqual(["Shadows", "Highlights", "Grey", "White"]);
+    expect(screen.getAllByRole("heading").map((h) => h.textContent)).toEqual(["Fall-off", "Fulcrum"]);
     const formula = screen.getByLabelText("Saturation formula") as HTMLSelectElement;
     expect([...formula.options].map((o) => o.textContent)).toEqual(["Perceptual", "JzAzBz"]);
   });
@@ -113,13 +117,62 @@ describe("sliders", () => {
     expect(params().chroma.global).toBe(0);
   });
 
+  it("show their value snapped to the step", () => {
+    const { slider, view } = setup({ ...DEFAULT_PARAMS, chroma: { ...DEFAULT_PARAMS.chroma, global: 0.0938 } });
+    expect(slider("Chroma").value).toBe(9);
+    expect(within(view.container).getByText(/^Chroma /).textContent).toBe("Chroma 9");
+  });
+
+  it("sit in gap-2 stacks inside a gap-4 tab body", () => {
+    const { view, tab } = setup();
+    for (const name of ["Global", "Tones", "Slices", "Masks"]) {
+      tab(name);
+      const rows = [...view.container.querySelectorAll("[data-slider]")];
+      expect(rows.length).toBeGreaterThan(0);
+      for (const row of rows) {
+        const group = row.closest("[data-gap]");
+        expect(group?.getAttribute("data-gap")).toBe("2");
+        expect(group?.parentElement?.closest("[data-gap]")?.getAttribute("data-gap")).toBe("4");
+      }
+    }
+  });
+
   it("carry a tooltip that tells them from the basic sliders", () => {
-    const { view } = setup();
-    const tip = (label: string) => within(view.container).getByText(new RegExp(`^${label} `)).parentElement?.getAttribute("title");
-    expect(tip("Chroma")).toBe("Adds or removes colour at constant luminance (additive).");
-    expect(tip("Saturation")).toMatch(/^Subtractive saturation/);
-    expect(tip("Brilliance")).toBe("Brightens or darkens colours relative to greys.");
-    expect(tip("Vibrance")).toMatch(/low-chroma colours more/);
+    const { slider } = setup();
+    expect(slider("Chroma").title).toBe("Adds or removes colour at constant luminance (additive).");
+    expect(slider("Saturation").title).toMatch(/^Subtractive saturation/);
+    expect(slider("Brilliance").title).toMatch(/greys as well as colours/);
+    expect(slider("Brilliance").title).toMatch(/-100/);
+    expect(slider("Brilliance").title).not.toMatch(/relative to greys/);
+    expect(slider("Vibrance").title).toMatch(/low-chroma colours more/);
+  });
+
+  it("and the README describe Brilliance as it renders: greys move with colours", () => {
+    const readme = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "README.md"), "utf8");
+    const line = readme.split(/\r?\n/).find((l) => l.startsWith("- **Brilliance**")) ?? "";
+    expect(line).toMatch(/greys as well as colours/);
+    expect(line).not.toMatch(/relative to greys/);
+  });
+
+  // Core's label column is 80px; past ten characters a label wraps once Larger
+  // text is on, and the row grows to twice the height of a core slider's.
+  it("keep labels short enough for core's label column", () => {
+    const { labels, tab } = setup();
+    for (const name of ["Global", "Tones", "Slices", "Masks"]) {
+      tab(name);
+      for (const label of labels()) expect(label.length, label).toBeLessThanOrEqual(10);
+    }
+  });
+
+  it("are core's sliders with no wrapper of their own", () => {
+    const { view, tab } = setup();
+    for (const name of ["Global", "Tones", "Slices", "Masks"]) {
+      tab(name);
+      for (const row of view.container.querySelectorAll("[data-slider]")) {
+        expect(row.parentElement?.hasAttribute("data-gap")).toBe(true);
+      }
+    }
+    expect(view.container.querySelector("[inert]")).toBeNull();
   });
 });
 
@@ -153,34 +206,72 @@ describe("slices", () => {
 
 describe("masks", () => {
   it("disable the white fulcrum under JzAzBz only", () => {
-    const { tab } = setup();
+    const { slider, tab } = setup();
     tab("Masks");
-    const disabled = () => screen.getByText(/^White fulcrum/).closest("[aria-disabled=true]") !== null;
-    expect(disabled()).toBe(false);
+    expect(slider("White").disabled).toBe(false);
     act(() => void fireEvent.change(screen.getByLabelText("Saturation formula"), { target: { value: String(FORMULAS.jzazbz) } }));
-    expect(disabled()).toBe(true);
-    expect(screen.getByText(/^Shadows fall-off/).closest("[aria-disabled=true]")).toBeNull();
+    expect(slider("White").disabled).toBe(true);
+    expect(slider("White").title).toMatch(/Not used by JzAzBz/);
+    expect(slider("Shadows").disabled).toBe(false);
   });
 
   it("write the formula, fall-offs and fulcrums in their units", () => {
     const { rig, slider, tab, params } = setup();
     tab("Masks");
     act(() => void fireEvent.change(screen.getByLabelText("Saturation formula"), { target: { value: String(FORMULAS.jzazbz) } }));
-    act(() => slider("Shadows fall-off").onChange(150));
-    act(() => slider("Mask grey fulcrum").onChange(25));
-    act(() => slider("White fulcrum").onChange(2.5));
+    act(() => slider("Shadows").onChange(150));
+    act(() => slider("Grey").onChange(25));
+    act(() => slider("White").onChange(2.5));
     expect(params().formula).toBe(FORMULAS.jzazbz);
     expect(params().masks).toMatchObject({ shadowsWeight: 1.5, maskGreyFulcrum: 0.25, whiteFulcrum: 2.5 });
     expect(rig.commits).toEqual(["Saturation & Density: formula"]);
   });
 
-  it("reset the mask grey fulcrum to its exact default and show it unrounded", () => {
-    const { slider, tab } = setup();
+  // Core prints a positive value as "+" and the raw number in a 48px box,
+  // which holds five characters with Larger text on: "+18.45" is clipped.
+  it("reset the grey fulcrum to its exact default and show it in five characters", () => {
+    const { slider, tab, params } = setup({ ...DEFAULT_PARAMS, masks: { ...DEFAULT_PARAMS.masks, maskGreyFulcrum: 0.3 } });
     tab("Masks");
-    const fulcrum = slider("Mask grey fulcrum");
+    const fulcrum = slider("Grey");
     expect(fulcrum.defaultValue).toBeCloseTo(18.45, 10);
-    expect(fulcrum.value).toBeCloseTo(18.45, 10);
-    expect(fulcrum.step).toBeLessThanOrEqual(0.05);
+    expect(`+${fulcrum.value}`.length).toBeLessThanOrEqual(5);
+    expect(String(fulcrum.step).split(".")[1]?.length ?? 0).toBeLessThanOrEqual(1);
+    act(() => fulcrum.onChange(fulcrum.defaultValue ?? 0));
+    expect(params().masks.maskGreyFulcrum).toBeCloseTo(0.1845, 12);
+  });
+});
+
+describe("inset", () => {
+  it("matches core's 12px dock panels, and leaves a mask's card to inset it", () => {
+    const dock = setup();
+    expect((dock.view.container.firstElementChild as HTMLElement).style.padding).toBe("12px");
+    cleanup();
+    const rig = fakeApi();
+    activate(rig.api);
+    rig.setMask("m1");
+    const view = render(<SaturationDensityPanel />);
+    expect((view.container.firstElementChild as HTMLElement).style.padding).toBe("");
+  });
+});
+
+describe("tab chooser in a mask card", () => {
+  // Four tabs overflow a mask card's width under Larger text, and core's strip
+  // scrolls rather than wraps, so the card takes a menu instead.
+  it("is a menu of the same four tabs, and the dock keeps the strip", () => {
+    const rig = fakeApi();
+    activate(rig.api);
+    rig.setMask("m1");
+    const view = render(<SaturationDensityPanel />);
+    expect(screen.queryByRole("tablist")).toBeNull();
+    const menu = screen.getByLabelText("Saturation & Density tab") as HTMLSelectElement;
+    expect([...menu.options].map((o) => o.textContent)).toEqual(["Global", "Tones", "Slices", "Masks"]);
+    expect(menu.value).toBe("global");
+    act(() => void fireEvent.change(menu, { target: { value: "masks" } }));
+    expect(rig.sliders(view.container).map((s) => s.label)).toContain("White");
+    cleanup();
+    setup();
+    expect(screen.getByRole("tablist")).toBeTruthy();
+    expect(screen.queryByLabelText("Saturation & Density tab")).toBeNull();
   });
 });
 
