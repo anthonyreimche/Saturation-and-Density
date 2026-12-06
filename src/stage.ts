@@ -425,6 +425,20 @@ vec2 sdUcsRotate(float c, float b, float sat, float bril) {
   float wp = sqrt(max(c * c * (1.0 - a * a) + w * w, 0.0)) * bb;
   return vec2(max(cosT * pp + sinT * wp, 0.0), max(-sinT * pp + cosT * wp, 0.0));
 }
+// Brilliance as an exposure-like gain on Ŷ, not darktable's on L*, whose
+// pole at its range bloomed bright areas to white (#359; model.ts
+// brillianceOnYHat): the brightness brilliance gives, read as lightness at
+// the chroma of saturation alone, scales Ŷ; chroma keeps its ratio to
+// lightness.
+vec2 sdUcsBrilliance(vec2 cb, vec2 satOnly, float lWhite) {
+  float satHcb = sdPow(satOnly.x, ${L(UCS_HCB_EXPONENT)}) + 1.0;
+  float lSat = min(satOnly.y / satHcb * lWhite, ${L(UCS_L_STAR_UPPER_LIMIT)});
+  float lBril = cb.y / satHcb * lWhite;
+  float j = ${L(UCS_L_STAR_RANGE)} * lBril / (${L(UCS_L_STAR_RANGE)} - lSat + lBril) / lWhite;
+  float rotatedJ = cb.y / (sdPow(cb.x, ${L(UCS_HCB_EXPONENT)}) + 1.0);
+  float c = rotatedJ > 0.0 ? cb.x * j / rotatedJ : 0.0;
+  return vec2(c, sdBrightness(j, c));
+}
 // The UCS gamut mapping: saturation soft-clipped at constant brightness
 // against the boundary the LUT's colourfulness gives at the hue.
 vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
@@ -479,7 +493,9 @@ const INLINE = `
       float sdLw = sdLStar(exp2(sdMasks.w));
       vec2 sdDir;
       vec3 sdJch = sdUcsJch(sdXyz, sdLw, sdDir);
-      vec2 sdCb = sdUcsRotate(sdJch.y, sdBrightness(sdJch.x, sdJch.y), sdSat, sdBril);
+      float sdB = sdBrightness(sdJch.x, sdJch.y);
+      vec2 sdCb = sdUcsRotate(sdJch.y, sdB, sdSat, sdBril);
+      if (sdBril != 0.0) sdCb = sdUcsBrilliance(sdCb, sdUcsRotate(sdJch.y, sdB, sdSat, 0.0), sdLw);
       vec3 sdQ = sdLutCoord(sdJch.z);
       float sdMax = sdLutValue(texelFetch(sdLut, ivec2(int(sdQ.x), 0), 0).zw, texelFetch(sdLut, ivec2(int(sdQ.y), 0), 0).zw, sdQ, ${L(1 / LUT_SCALES.ucs)});
       sdXyz = sdUcsGamut(sdCb, sdDir, sdMax, sdLw);

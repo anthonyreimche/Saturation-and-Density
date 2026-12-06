@@ -21,7 +21,7 @@
 import { describe, expect, it } from "vitest";
 import vectors from "@sd-test/reference/vectors.json";
 import { REC2020_TO_REC709, apply3 } from "@sd/colour";
-import { DEFAULT_PARAMS, FORMULAS, SLICE_COUNT, process709, type Params, type Vec3 } from "@sd/model";
+import { DEFAULT_PARAMS, FORMULAS, SLICE_COUNT, SLICE_NAMES, process709, type Params, type Vec3 } from "@sd/model";
 import { EXT_ID, STAGE_ID, bagPatch, qualified, resetPatch } from "@sd/params";
 import { PRESETS } from "@sd/presets";
 import { LUT_KEY, lutTexture, saturationStage } from "@sd/stage";
@@ -167,6 +167,37 @@ describe("Saturation & Density on the GPU", () => {
     } else {
       expect(e.sdr).toBeLessThan(1e-5);
       expect(e.hdr).toBeLessThan(2e-3);
+    }
+  });
+
+  // #359: a sky with a radial fall-off, brightest at the centre. Under
+  // darktable's brilliance the centre gained far more than the corners and
+  // bloomed into a white disc; as an exposure-like gain the fall-off keeps
+  // its shape.
+  it("brightens a radial fall-off evenly under strong slice brilliance", () => {
+    const RW = 48;
+    const RH = 32;
+    const sky: Vec3 = [0.18, 0.32, 0.85];
+    const luma = (r: number, g: number, b: number): number => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const centre = 1.2 / luma(...sky);
+    const radial = floatImage(RW, RH, (x, y) => {
+      const d = Math.hypot(x - (RW - 1) / 2, y - (RH - 1) / 2) / Math.hypot((RW - 1) / 2, (RH - 1) / 2);
+      const f = centre * Math.pow(Math.cos(0.6 * d), 4);
+      return [sky[0] * f, sky[1] * f, sky[2] * f];
+    });
+    const slices = DEFAULT_PARAMS.slices.map((s, i) => (i === SLICE_NAMES.indexOf("blue") ? { ...s, brilliance: 1 } : s));
+    const out = render(radial, { identity: resetPatch(), bright: bagOf({ ...DEFAULT_PARAMS, slices }) });
+    const at = (frame: Float32Array, k: number): number => luma(frame[4 * k], frame[4 * k + 1], frame[4 * k + 2]);
+    const middle = Math.floor(RH / 2) * RW + Math.floor(RW / 2);
+    const ratioIn = at(out.identity, middle) / at(out.identity, 0);
+    const ratioOut = at(out.bright, middle) / at(out.bright, 0);
+    console.log(`[sd-gpu] radial centre/corner: in ${ratioIn.toFixed(4)} out ${ratioOut.toFixed(4)}`);
+    expect(Math.abs(ratioOut / ratioIn - 1)).toBeLessThan(0.05);
+    for (let k = 0; k < RW * RH; k++) {
+      for (let i = 0; i < 3; i++) {
+        expect(Number.isFinite(out.bright[4 * k + i])).toBe(true);
+        expect(out.bright[4 * k + i]).toBeLessThan(16 * Math.max(out.identity[4 * k], out.identity[4 * k + 1], out.identity[4 * k + 2]));
+      }
     }
   });
 

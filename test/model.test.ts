@@ -15,6 +15,12 @@
 //  • JzAzBz in float is its own floor: darktable's PQ curve raises to the
 //    134th power and back, and its round trip at neutral already strays
 //    1.9e-4 from its input. The model is double precision throughout.
+//
+// Brilliance under the perceptual formula is the one deliberate departure
+// (#359): darktable scales L*, which has a pole at its range, and the stage
+// scales the compressed luminance Ŷ instead (test/brilliance.test.ts). The
+// comparison runs the model with darktable's brilliance so every other
+// control is still held to darktable in the cases that set brilliance too.
 
 import { describe, expect, it } from "vitest";
 import { LUT_JZAZBZ, LUT_UCS } from "../src/luts";
@@ -29,7 +35,7 @@ const scaleOf = (input: Vec3, a: Vec3, b: Vec3): number => Math.max(...input, ..
 function worst(c: DtCase, p: Params, lo: number, hi: number, emulateVectorPow: boolean, out: readonly number[] = c.out): number {
   let w = 0;
   dtPixels.forEach((px, k) => {
-    const got = processWorking(px, p, { emulateVectorPow });
+    const got = processWorking(px, p, { emulateVectorPow, darktableBrilliance: true });
     const want = dtOut(c, k, out);
     const scale = scaleOf(px, got, want);
     if (!(scale > lo && scale <= hi)) return;

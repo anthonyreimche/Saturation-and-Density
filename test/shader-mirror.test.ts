@@ -53,7 +53,7 @@ function worst(p: Params, lo: number, hi: number): { error: number; pixel: Vec3 
 }
 
 describe("the shader's logic matches the model", () => {
-  // Above a scale of 8 brilliance can push UCS lightness against its upper
+  // Above a scale of 8 saturation can push UCS lightness against its upper
   // limit, where Y comes from a difference 3.4e-5 wide: the LUT pairs'
   // 1e-7 shows there 100 times over.
   it.each(CASES)("%s", (_, p) => {

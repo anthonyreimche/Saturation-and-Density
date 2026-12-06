@@ -1,7 +1,7 @@
 {
   "id": "saturation-density",
   "name": "Saturation & Density",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Chroma, vibrance, perceptual saturation and brilliance by tone, with subtractive density and colour slices.",
   "author": "Anthony Reimche",
   "main": "dist/index.js",

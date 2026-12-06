@@ -319,6 +319,16 @@ function ucsRotate(c: number, b: number, sat: number, bril: number): Vec2 {
   return [Math.max(cosT * pp + sinT * wp, 0), Math.max(-sinT * pp + cosT * wp, 0)];
 }
 
+function ucsBrilliance(cb: Vec2, satOnly: Vec2, lWhite: number): Vec2 {
+  const satHcb = pow(satOnly[0], UCS_HCB_EXPONENT) + 1;
+  const lSat = Math.min((satOnly[1] / satHcb) * lWhite, UCS_L_STAR_UPPER_LIMIT);
+  const lBril = (cb[1] / satHcb) * lWhite;
+  const j = (UCS_L_STAR_RANGE * lBril) / (UCS_L_STAR_RANGE - lSat + lBril) / lWhite;
+  const rotatedJ = cb[1] / (pow(cb[0], UCS_HCB_EXPONENT) + 1);
+  const c = rotatedJ > 0 ? (cb[0] * j) / rotatedJ : 0;
+  return [c, brightness(j, c)];
+}
+
 function ucsGamut(cb: Vec2, dir: Vec2, maxM2: number, lWhite: number): Vec3 {
   const j = cb[1] / (pow(cb[0], UCS_HCB_EXPONENT) + 1);
   const maxChroma = (UCS_CHROMA_SCALE * pow(j * lWhite, UCS_CHROMA_L_EXPONENT) * pow(maxM2, UCS_CHROMA_M_EXPONENT)) / lWhite;
@@ -395,7 +405,9 @@ export function shaderPixel(lin: Vec3, u: MirrorUniforms): Vec3 {
   } else {
     const lw = lStar(Math.pow(2, u.sdMasks[3]));
     const { jch, dir } = ucsJch(xyz, lw);
-    const cb = ucsRotate(jch[1], brightness(jch[0], jch[1]), sat, bril);
+    const b0 = brightness(jch[0], jch[1]);
+    let cb = ucsRotate(jch[1], b0, sat, bril);
+    if (bril !== 0) cb = ucsBrilliance(cb, ucsRotate(jch[1], b0, sat, 0), lw);
     const q = lutCoord(jch[2]);
     const a = texel(q[0]);
     const b = texel(q[1]);

@@ -15,7 +15,7 @@ The three effects differ:
 
 - **Chroma** adds or removes colour at constant luminance (additive).
 - **Saturation** is subtractive: colours get denser and darker as they saturate.
-- **Brilliance** brightens or darkens at constant saturation, greys as well as colours. At -100 the image (or the tone or slice it acts on) goes to black.
+- **Brilliance** brightens or darkens at constant saturation, greys as well as colours. Under Perceptual it works like an exposure change: shadows and highlights get the same gain. At -100 the image (or the tone or slice it acts on) goes to black.
 - **Vibrance** boosts low-chroma colours more than colours that are already colourful.
 
 ### The two formulas
@@ -29,7 +29,7 @@ Saturation and Brilliance rotate each colour in a lightness and chroma plane. **
 
 ## Credits
 
-The chroma, vibrance, saturation, brilliance and mask maths are ported from darktable's color balance rgb (Aurélien Pierre and the darktable developers). The colour slices are original to this extension.
+The chroma, vibrance, saturation, brilliance and mask maths are ported from darktable's color balance rgb (Aurélien Pierre and the darktable developers). Perceptual brilliance departs from it on purpose: darktable scales UCS lightness, which tops out as luminance grows, so bright areas gained far more than dark ones and bloomed to white; here brilliance scales compressed luminance instead. The colour slices are original to this extension.
 
 ## Licence
 

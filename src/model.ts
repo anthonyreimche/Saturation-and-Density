@@ -36,6 +36,8 @@ import {
   UCS_CHROMA_L_EXPONENT,
   UCS_CHROMA_M_EXPONENT,
   UCS_CHROMA_SCALE,
+  UCS_L_STAR_RANGE,
+  UCS_L_STAR_UPPER_LIMIT,
   WORKING_TO_LMS,
   XYZ_D65_TO_WORKING,
   apply3,
@@ -352,6 +354,9 @@ export interface ProcessOptions {
   emulateVectorPow?: boolean;
   /** Leave the slice sums out entirely (the identity test's baseline). */
   ignoreSlices?: boolean;
+  /** Perceptual brilliance on L*, as darktable has it, rather than on Ŷ
+   *  (the reference comparison's baseline for the other controls). */
+  darktableBrilliance?: boolean;
 }
 
 const HALF_PI = Math.PI / 2;
@@ -408,29 +413,46 @@ function perceptualJzazbz(xyz: Vec3, sat: number, bril: number): Vec3 {
  *  brightness scaled, to 1e-30. */
 export const UCS_ROTATION_MIN_CHROMA = 1e-30;
 
-function perceptualUcs(xyz: Vec3, sat: number, bril: number, lWhite: number): Vec3 {
-  const jch = xyYToUcsJch(xyzToXyY(xyz), lWhite);
-  const H = jch[2];
-  let C = jch[1];
-  let B = ucsBrightness(jch[0], C);
-  const radius = Math.hypot(C, B);
+/** The UCS saturation and brilliance rotation in the C, B plane: chroma and
+ *  brightness after it. */
+function ucsRotate(C: number, B: number, sat: number, bril: number): [number, number] {
   let a = Math.max(1 + sat, 0);
   const b = Math.max(1 + bril, 0);
-  if (C > UCS_ROTATION_MIN_CHROMA) {
-    const sinT = C / radius;
-    const cosT = B / radius;
-    const P = Math.max(FLT_MIN, C);
-    const W = sinT * C + cosT * B;
-    const maxA = Math.hypot(P, W) / P;
-    a = softClip(a, 0.5 * maxA, maxA);
-    const Pp = (a - 1) * P;
-    const Wp = Math.sqrt(Math.max(P * P * (1 - a * a) + W * W, 0)) * b;
-    C = Math.max(cosT * Pp + sinT * Wp, 0);
-    B = Math.max(-sinT * Pp + cosT * Wp, 0);
-  } else {
-    C = 0;
-    B = radius * b;
-  }
+  if (!(C > UCS_ROTATION_MIN_CHROMA)) return [0, Math.hypot(C, B) * b];
+  const radius = Math.hypot(C, B);
+  const sinT = C / radius;
+  const cosT = B / radius;
+  const P = Math.max(FLT_MIN, C);
+  const W = sinT * C + cosT * B;
+  const maxA = Math.hypot(P, W) / P;
+  a = softClip(a, 0.5 * maxA, maxA);
+  const Pp = (a - 1) * P;
+  const Wp = Math.sqrt(Math.max(P * P * (1 - a * a) + W * W, 0)) * b;
+  return [Math.max(cosT * Pp + sinT * Wp, 0), Math.max(-sinT * Pp + cosT * Wp, 0)];
+}
+
+/** Brilliance as an exposure-like gain (#359). darktable scales L*, and
+ *  L* = R·Ŷ/(Ŷ + offset) has a pole at R: bright pixels gained far more than
+ *  dark ones, then jumped to Y ≈ 4.7e7. Here the brightness brilliance gives,
+ *  read as lightness at the chroma of saturation alone, moves Ŷ instead:
+ *  Ŷ'' = Ŷs·L*b/L*s, so L*'' = R·L*b/(R − L*s + L*b). A grey's Y is scaled
+ *  by (1 + brilliance)^1.583 at every luminance, a colour's about as much.
+ *  Chroma keeps its ratio to lightness. */
+function brillianceOnYHat(cb: [number, number], satOnly: [number, number], lWhite: number): [number, number] {
+  const lSat = Math.min(ucsLightness(satOnly[1], satOnly[0]) * lWhite, UCS_L_STAR_UPPER_LIMIT);
+  const lBril = ucsLightness(cb[1], satOnly[0]) * lWhite;
+  const J = (UCS_L_STAR_RANGE * lBril) / (UCS_L_STAR_RANGE - lSat + lBril) / lWhite;
+  const rotatedJ = ucsLightness(cb[1], cb[0]);
+  const C = rotatedJ > 0 ? (cb[0] * J) / rotatedJ : 0;
+  return [C, ucsBrightness(J, C)];
+}
+
+function perceptualUcs(xyz: Vec3, sat: number, bril: number, lWhite: number, darktableBrilliance: boolean): Vec3 {
+  const jch = xyYToUcsJch(xyzToXyY(xyz), lWhite);
+  const H = jch[2];
+  const B0 = ucsBrightness(jch[0], jch[1]);
+  let [C, B] = ucsRotate(jch[1], B0, sat, bril);
+  if (bril !== 0 && !darktableBrilliance) [C, B] = brillianceOnYHat([C, B], ucsRotate(jch[1], B0, sat, 0), lWhite);
   const J = ucsLightness(B, C);
 
   const maxM2 = lookupGamut(LUT_UCS, H);
@@ -475,7 +497,9 @@ export function processWorking(rgb: Vec3, p: Params, options: ProcessOptions = {
     bril += k[3];
   }
   const out =
-    d.formula === FORMULAS.jzazbz ? perceptualJzazbz(xyz, sat, 1 + bril) : perceptualUcs(xyz, sat, bril, d.lWhite);
+    d.formula === FORMULAS.jzazbz
+      ? perceptualJzazbz(xyz, sat, 1 + bril)
+      : perceptualUcs(xyz, sat, bril, d.lWhite, options.darktableBrilliance === true);
   const w = apply3(XYZ_D65_TO_WORKING, out);
   return [Math.max(w[0], 0), Math.max(w[1], 0), Math.max(w[2], 0)];
 }
