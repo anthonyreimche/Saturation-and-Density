@@ -3,9 +3,9 @@
 // the order global, shadows, midtones, highlights; the masks are one vec4
 // (shadows fall-off, highlights fall-off, mask grey fulcrum, white fulcrum);
 // the seven colour slices are one vec4[7] (hue shift in degrees, chroma,
-// saturation, brilliance per slice, in SLICE_NAMES order). `sdActive` is 0
-// while every effect is neutral, which lets the renderer leave the stage out
-// of the program.
+// saturation, brilliance per slice, in SLICE_NAMES order). `sdActive` is never
+// stored: the stage derives it, 0 while every effect is neutral, which lets
+// the renderer leave the stage out of the program.
 //
 // Every key starts with `sd`: the host rewrites uniform keys wherever they
 // appear as whole words in the stage's GLSL, so a key must not collide with a
@@ -21,7 +21,6 @@ import {
   SLICE_HUE_LIMIT,
   TONE_LIMIT,
   VIBRANCE_LIMIT,
-  isIdle,
   type Formula,
   type Masks,
   type Params,
@@ -72,7 +71,6 @@ const clampAll = (values: readonly number[], ranges: readonly Range[]): number[]
 export function bagPatch(p: Params): Record<string, BagValue> {
   return {
     [qualified("sdFormula")]: p.formula,
-    [qualified("sdActive")]: isIdle(p) ? 0 : 1,
     [qualified("sdChroma")]: clampAll(tonesArray(p.chroma), TONE_RANGES),
     [qualified("sdSaturation")]: clampAll(tonesArray(p.saturation), TONE_RANGES),
     [qualified("sdBrilliance")]: clampAll(tonesArray(p.brilliance), TONE_RANGES),

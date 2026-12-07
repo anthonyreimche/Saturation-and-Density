@@ -100,7 +100,8 @@ export function SaturationDensityPanel() {
   const p = readParams(scope.getParams());
   const live = (): Params => readParams(scope.getParams());
   const apply = (next: Params) => scope.setParams(bagPatch(next));
-  const commit = (what: string) => scope.commit(`Saturation & Density: ${what}`);
+  const commit = (what: string, detail?: string) => scope.commit(`Saturation & Density: ${what}`, detail ? { detail } : undefined);
+  const lastShown = React.useRef(0);
 
   const slider = (
     label: string,
@@ -110,6 +111,7 @@ export function SaturationDensityPanel() {
     what: string,
     tip?: string,
     disabled = false,
+    unit = "%",
   ) => (
     <Slider
       key={`${label}-${what}`}
@@ -118,8 +120,11 @@ export function SaturationDensityPanel() {
       value={snap(value, range.step)}
       title={tip}
       disabled={disabled}
-      onChange={(v) => apply(write(v, live()))}
-      onCommit={() => commit(what)}
+      onChange={(v) => {
+        lastShown.current = v;
+        apply(write(v, live()));
+      }}
+      onCommit={() => commit(what, `${titleCase(what)} ${lastShown.current}${unit}`)}
     />
   );
 
@@ -186,6 +191,8 @@ export function SaturationDensityPanel() {
           (v, c) => withSlice(c, { hue: v }),
           `${sliceName} hue`,
           "Turns this colour toward its neighbour, in degrees.",
+          false,
+          "°",
         )}
         {slider("Chroma", percent(slice.chroma), FRACTION, (v, c) => withSlice(c, { chroma: v / 100 }), `${sliceName} chroma`, TIPS.chroma)}
         {slider("Saturation", percent(slice.saturation), FRACTION, (v, c) => withSlice(c, { saturation: v / 100 }), `${sliceName} saturation`, TIPS.saturation)}
@@ -255,6 +262,7 @@ export function SaturationDensityPanel() {
             "white fulcrum",
             "White fulcrum: the white level, in EV, that the Perceptual formula measures brightness against. Not used by JzAzBz.",
             p.formula === FORMULAS.jzazbz,
+            " EV",
           )}
         </Stack>
       </Section>
@@ -278,7 +286,7 @@ export function SaturationDensityPanel() {
           const preset = PRESETS.find((pr) => pr.id === id);
           if (!preset) return;
           apply(preset.params);
-          commit(`preset: ${preset.label}`);
+          commit("preset", preset.label);
         }}
       />
       {inMask ? (

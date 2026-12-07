@@ -26,8 +26,8 @@ describe("keys", () => {
     for (const key of PARAM_KEYS) expect(key).toMatch(/^sd[A-Z]/);
   });
 
-  it("are exactly what bagPatch writes", () => {
-    expect(Object.keys(bagPatch(DEFAULT_PARAMS)).sort()).toEqual(PARAM_KEYS.map(qualified).sort());
+  it("are exactly what bagPatch writes, bar the derived sdActive", () => {
+    expect(Object.keys(bagPatch(DEFAULT_PARAMS)).sort()).toEqual(PARAM_KEYS.filter((k) => k !== "sdActive").map(qualified).sort());
   });
 });
 
@@ -48,10 +48,9 @@ describe("bagPatch", () => {
     expect(slices.slice(8, 12)).toEqual([BUSY.slices[2].hue, BUSY.slices[2].chroma, BUSY.slices[2].saturation, BUSY.slices[2].brilliance]);
   });
 
-  it("sets sdActive from isIdle", () => {
-    expect(bagPatch(DEFAULT_PARAMS)[qualified("sdActive")]).toBe(0);
-    expect(bagPatch(BUSY)[qualified("sdActive")]).toBe(1);
-    expect(resetPatch()[qualified("sdActive")]).toBe(0);
+  it("leaves sdActive out: the stage derives it", () => {
+    expect(bagPatch(BUSY)).not.toHaveProperty(qualified("sdActive"));
+    expect(resetPatch()).not.toHaveProperty(qualified("sdActive"));
   });
 });
 

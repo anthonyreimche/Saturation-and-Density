@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from "vitest";
 import { REC709_TO_REC2020, WORKING_TO_LMS } from "../src/colour";
-import { DEFAULT_PARAMS, SLICE_COUNT } from "../src/model";
+import { DEFAULT_PARAMS, FORMULAS, SLICE_COUNT, type Params } from "../src/model";
 import { PARAM_KEYS, STAGE_ID, bagPatch, qualified } from "../src/params";
 import { LUT_KEY, glslLiteral, glslMat3, saturationStage } from "../src/stage";
 
@@ -33,7 +33,7 @@ describe("saturationStage", () => {
   it("declares one uniform per param, defaulting to the defaults' bag values", () => {
     expect(stage.uniforms.map((u) => u.key)).toEqual([...PARAM_KEYS]);
     const patch = bagPatch(DEFAULT_PARAMS);
-    for (const u of stage.uniforms) expect(u.default).toEqual(patch[qualified(u.key as (typeof PARAM_KEYS)[number])]);
+    for (const u of stage.uniforms.filter((x) => !x.derived)) expect(u.default).toEqual(patch[qualified(u.key as (typeof PARAM_KEYS)[number])]);
   });
 
   it("types the uniforms as the shader reads them", () => {
@@ -63,7 +63,31 @@ describe("saturationStage", () => {
     const active = stage.uniforms.find((u) => u.key === "sdActive");
     expect(active?.length).toBeUndefined();
     expect(active?.glslType).toBe("int");
-    expect(bagPatch(DEFAULT_PARAMS)[qualified("sdActive")]).toBe(0);
+    expect(active?.derived).toBe(true);
+    expect(active?.default).toBe(0);
+    expect(bagPatch(DEFAULT_PARAMS)).not.toHaveProperty(qualified("sdActive"));
+  });
+
+  it("works sdActive out from the other values, as the bag's own would be", () => {
+    const derive = (p: Params) => {
+      const values = Object.fromEntries(Object.entries(bagPatch(p)).map(([k, v]) => [k.slice(STAGE_ID.length + 1), v]));
+      return stage.deriveUniforms?.(values as never);
+    };
+    expect(derive(DEFAULT_PARAMS)).toEqual({ sdActive: 0 });
+    expect(derive({ ...DEFAULT_PARAMS, vibrance: 0.2 })).toEqual({ sdActive: 1 });
+    expect(derive({ ...DEFAULT_PARAMS, slices: DEFAULT_PARAMS.slices.map((s, i) => (i === 3 ? { ...s, hue: 10 } : s)) })).toEqual({ sdActive: 1 });
+  });
+
+  it("describes each value as its control shows it", () => {
+    const display = (key: string) => stage.uniforms.find((u) => u.key === key)?.display;
+    const fmt = (key: string, v: number) => {
+      const d = display(key) ?? {};
+      return d.options ? (d.options as string[])[v] : `${Math.round((v * (d.scale ?? 1) + (d.offset ?? 0)) * 1e6) / 1e6}${d.unit ?? ""}`;
+    };
+    expect(fmt("sdVibrance", 0.35)).toBe("35%");
+    expect(fmt("sdFormula", FORMULAS.jzazbz)).toBe("JzAzBz");
+    expect(fmt("sdFormula", FORMULAS.perceptual)).toBe("Perceptual");
+    for (const key of ["sdChroma", "sdSaturation", "sdBrilliance"]) expect(display(key)).toEqual({ scale: 100, unit: "%" });
   });
 
   it("takes its gamut LUTs from one 512 × 1 rgba16f lut texture", () => {

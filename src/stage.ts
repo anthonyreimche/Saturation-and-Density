@@ -80,6 +80,7 @@ import {
   DEFAULT_PARAMS,
   FORMULAS,
   HUE_VECTORS,
+  isIdle,
   MASK_EXPONENT,
   MIN_MASK_FULCRUM,
   SKIN,
@@ -92,8 +93,8 @@ import {
   UCS_ROTATION_MIN_CHROMA,
   VIBRANCE_LIMIT,
 } from "./model";
-import { PARAM_KEYS, STAGE_ID, bagPatch, qualified, type ParamKey } from "./params";
-import type { GlslType, ProcessingStageContribution, StageTextureData, UniformDeclaration } from "./safelight";
+import { PARAM_KEYS, STAGE_ID, bagPatch, qualified, readParams, type ParamKey } from "./params";
+import type { GlslType, ParamDisplay, ProcessingStageContribution, StageTextureData, UniformDeclaration, UniformValue } from "./safelight";
 
 /** A GLSL float literal at full single precision, always with a decimal point
  *  (GLSL ES never promotes an integer literal to float). */
@@ -513,6 +514,14 @@ const SCALARS: Partial<Record<ParamKey, Scalar>> = {
   sdVibrance: { glslType: "float", range: { min: -VIBRANCE_LIMIT, max: VIBRANCE_LIMIT } },
 };
 
+const DISPLAY: Partial<Record<ParamKey, ParamDisplay>> = {
+  sdFormula: { options: ["JzAzBz", "Perceptual"] },
+  sdVibrance: { scale: 100, unit: "%" },
+  sdChroma: { scale: 100, unit: "%" },
+  sdSaturation: { scale: 100, unit: "%" },
+  sdBrilliance: { scale: 100, unit: "%" },
+};
+
 const LABELS: Record<ParamKey, string> = {
   sdFormula: "saturation formula",
   sdActive: "active",
@@ -524,15 +533,21 @@ const LABELS: Record<ParamKey, string> = {
   sdSlices: "colour slices",
 };
 
+const qualifiedBag = (values: Readonly<Record<string, UniformValue>>): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(values).map(([key, value]) => [`${STAGE_ID}.${key}`, value]));
+
 function uniforms(): UniformDeclaration[] {
   const defaults = bagPatch(DEFAULT_PARAMS);
   return PARAM_KEYS.map((key): UniformDeclaration => {
     const value = defaults[qualified(key)];
     const label = LABELS[key];
     const scalar = SCALARS[key];
-    if (scalar) return { key, glslType: scalar.glslType, default: value, label, range: scalar.range };
+    const display = DISPLAY[key];
+    const shown = display ? { display } : {};
+    if (key === "sdActive") return { key, glslType: "int", default: 0, label, range: scalar?.range, derived: true };
+    if (scalar) return { key, glslType: scalar.glslType, default: value, label, range: scalar.range, ...shown };
     if (key === "sdSlices") return { key, glslType: "vec4", length: SLICE_COUNT, default: value, label };
-    return { key, glslType: "vec4", default: value, label };
+    return { key, glslType: "vec4", default: value, label, ...shown };
   });
 }
 
@@ -552,5 +567,6 @@ export function saturationStage(): ProcessingStageContribution {
     // the gate keeps an untouched mask bit-exact too.
     mask: { maskable: true },
     dormantWhen: { sdActive: 0 },
+    deriveUniforms: (values) => ({ sdActive: isIdle(readParams(qualifiedBag(values))) ? 0 : 1 }),
   };
 }

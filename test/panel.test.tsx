@@ -41,7 +41,8 @@ describe("presets", () => {
     act(() => void fireEvent.change(menu, { target: { value: legacy.id } }));
     expect(params()).toEqual(legacy.params);
     expect(rig.params()).toMatchObject(bagPatch(legacy.params));
-    expect(rig.commits).toEqual([`Saturation & Density: preset: ${legacy.label}`]);
+    expect(rig.commits).toEqual(["Saturation & Density: preset"]);
+    expect(rig.details).toEqual([legacy.label]);
   });
 });
 
@@ -88,6 +89,22 @@ describe("sliders", () => {
     expect(params().vibrance).toBe(0.4);
     act(() => slider("Chroma").onCommit?.());
     expect(rig.commits).toEqual(["Saturation & Density: chroma"]);
+  });
+
+  it("commit what they set, as the slider shows it", () => {
+    const { rig, slider, tab, sliders } = setup();
+    act(() => slider("Chroma").onChange(25));
+    act(() => slider("Chroma").onCommit?.());
+    tab("Tones");
+    act(() => sliders()[1].onChange(-40));
+    act(() => sliders()[1].onCommit?.());
+    tab("Slices");
+    act(() => slider("Hue").onChange(12));
+    act(() => slider("Hue").onCommit?.());
+    tab("Masks");
+    act(() => slider("White").onChange(-3.5));
+    act(() => slider("White").onCommit?.());
+    expect(rig.details).toEqual(["Chroma 25%", "Chroma midtones -40%", "Red hue 12°", "White fulcrum -3.5 EV"]);
   });
 
   it("show percentages and reset on double-click to neutral", () => {
