@@ -17,6 +17,7 @@ import * as React from "react";
 import { create } from "zustand";
 import type {
   ButtonProps,
+  ColourMarkProps,
   DevelopParams,
   FieldProps,
   FloatCaptureOptions,
@@ -53,7 +54,7 @@ type FakeMembers = Pick<
   components: Pick<SafelightAPI["components"], "Slider" | "PickerIcon">;
   cursors: Pick<SafelightAPI["cursors"], "resolve">;
   develop: Pick<SafelightAPI["develop"], "useParamScope" | "useDevelopOverlay" | "renderPhotoFloatFrame">;
-  ui: Pick<SafelightAPI["ui"], "Button" | "Field" | "Row" | "SegmentedControl" | "Section" | "Select" | "Stack" | "Toggle" | "tokens">;
+  ui: Pick<SafelightAPI["ui"], "Button" | "ColourMark" | "Field" | "Row" | "SegmentedControl" | "Section" | "Select" | "Stack" | "Toggle" | "tokens">;
   stores: Pick<SafelightAPI["stores"], "create" | "useDevelopStore">;
 };
 
@@ -214,6 +215,8 @@ const e = React.createElement;
 const ui = {
   Button: ({ active, size: _size, variant: _variant, full: _full, ...rest }: ButtonProps) =>
     e("button", { ...rest, "data-active": active ? "true" : "false" }),
+  ColourMark: (props: ColourMarkProps) =>
+    e("span", { "data-mark": props.colour, "data-filled": props.filled ? "true" : "false" }),
   Field: (props: FieldProps) => e("label", null, props.label, props.children),
   Row: (props: RowProps) => e("div", null, props.children),
   SegmentedControl: (props: SegmentedControlProps) =>

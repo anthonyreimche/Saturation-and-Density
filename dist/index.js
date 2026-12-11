@@ -60,8 +60,8 @@ function s(t) {
 		o[0] / o[1],
 		1,
 		(1 - o[0] - o[1]) / o[1]
-	], h = e(r(p), m), g = p.map((e, t) => e * h[t % 3]), ee = e(i, m), _ = e(i, a), v = i.map((e, t) => _[Math.floor(t / 3)] / ee[Math.floor(t / 3)] * e);
-	return n(n(r(i), v), g);
+	], h = e(r(p), m), g = p.map((e, t) => e * h[t % 3]), _ = e(i, m), v = e(i, a), y = i.map((e, t) => v[Math.floor(t / 3)] / _[Math.floor(t / 3)] * e);
+	return n(n(r(i), y), g);
 }
 var c = s([
 	[.64, .33],
@@ -111,7 +111,7 @@ var c = s([
 	-.1254696,
 	.20478038,
 	1.74274183
-], ee = [
+], _ = [
 	.95,
 	.38,
 	0,
@@ -121,7 +121,7 @@ var c = s([
 	0,
 	0,
 	.97
-], _ = [
+], v = [
 	1.0877193,
 	-.66666667,
 	.02061856,
@@ -131,9 +131,9 @@ var c = s([
 	0,
 	0,
 	1.03092784
-], v = n(h, n(p, l)), y = n(u, m), b = [.68990272, .34832189], x = [.21902143, .54371398];
-function te(t) {
-	let n = b[0] * t[0] + b[1] * t[1], r = t[0] + t[1] + t[2], i = e(_, r === 0 ? [
+], y = n(h, n(p, l)), b = n(u, m), x = [.68990272, .34832189], S = [.21902143, .54371398];
+function ee(t) {
+	let n = x[0] * t[0] + x[1] * t[1], r = t[0] + t[1] + t[2], i = e(v, r === 0 ? [
 		0,
 		0,
 		0
@@ -148,8 +148,8 @@ function te(t) {
 		i[1]
 	];
 }
-function S(e) {
-	let t = e[1] - x[0], n = e[2] - x[1], r = Math.sqrt(n * n + t * t);
+function te(e) {
+	let t = e[1] - S[0], n = e[2] - S[1], r = Math.sqrt(n * n + t * t);
 	return [
 		e[0],
 		r,
@@ -158,7 +158,7 @@ function S(e) {
 	];
 }
 function C(n) {
-	let r = S(te(e(v, t(n, (e) => Math.max(e, 0)))));
+	let r = te(ee(e(y, t(n, (e) => Math.max(e, 0)))));
 	return {
 		hue: Math.atan2(r[3], r[2]),
 		chroma: r[1]
@@ -1592,7 +1592,7 @@ var ht = [
 	}
 });
 function wt() {
-	let { Slider: e } = K.components, { Button: t, Field: n, Row: r, SegmentedControl: i, Section: a, Select: o, Stack: s } = K.ui, c = K.develop.useParamScope(), l = mt()((e) => e.tab), u = mt()((e) => e.slice), d = ct(c.getParams()), f = () => ct(c.getParams()), p = (e) => c.setParams(rt(e)), m = (e, t) => c.commit(`Saturation & Density: ${e}`, t ? { detail: t } : void 0), h = G.useRef(0), g = (t, n, r, i, a, o, s = !1, c = "%") => /* @__PURE__ */ G.createElement(e, {
+	let { Slider: e } = K.components, { Button: t, ColourMark: n, Field: r, Row: i, SegmentedControl: a, Section: o, Select: s, Stack: c } = K.ui, l = K.develop.useParamScope(), u = mt()((e) => e.tab), d = mt()((e) => e.slice), f = ct(l.getParams()), p = () => ct(l.getParams()), m = (e) => l.setParams(rt(e)), h = (e, t) => l.commit(`Saturation & Density: ${e}`, t ? { detail: t } : void 0), g = G.useRef(0), _ = (t, n, r, i, a, o, s = !1, c = "%") => /* @__PURE__ */ G.createElement(e, {
 		key: `${t}-${a}`,
 		label: t,
 		...r,
@@ -1600,87 +1600,84 @@ function wt() {
 		title: o,
 		disabled: s,
 		onChange: (e) => {
-			h.current = e, p(i(e, f()));
+			g.current = e, m(i(e, p()));
 		},
-		onCommit: () => m(a, `${xt(a)} ${h.current}${c}`)
-	}), ee = /* @__PURE__ */ G.createElement(s, { gap: 4 }, /* @__PURE__ */ G.createElement(s, { gap: 2 }, g("Chroma", Y(d.chroma.global), J, (e, t) => Ct(t, "chroma", "global", e), "chroma", q.chroma), g("Vibrance", Y(d.vibrance), J, (e, t) => ({
+		onCommit: () => h(a, `${xt(a)} ${g.current}${c}`)
+	}), v = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Chroma", Y(f.chroma.global), J, (e, t) => Ct(t, "chroma", "global", e), "chroma", q.chroma), _("Vibrance", Y(f.vibrance), J, (e, t) => ({
 		...t,
 		vibrance: e / 100
-	}), "vibrance", q.vibrance), g("Saturation", Y(d.saturation.global), J, (e, t) => Ct(t, "saturation", "global", e), "saturation", q.saturation), g("Brilliance", Y(d.brilliance.global), J, (e, t) => Ct(t, "brilliance", "global", e), "brilliance", q.brilliance))), _ = /* @__PURE__ */ G.createElement(s, { gap: 4 }, vt.map((e) => /* @__PURE__ */ G.createElement(a, {
+	}), "vibrance", q.vibrance), _("Saturation", Y(f.saturation.global), J, (e, t) => Ct(t, "saturation", "global", e), "saturation", q.saturation), _("Brilliance", Y(f.brilliance.global), J, (e, t) => Ct(t, "brilliance", "global", e), "brilliance", q.brilliance))), y = /* @__PURE__ */ G.createElement(c, { gap: 4 }, vt.map((e) => /* @__PURE__ */ G.createElement(o, {
 		key: e.key,
 		title: e.title
-	}, /* @__PURE__ */ G.createElement(s, { gap: 2 }, yt.map((t) => g(t.label, Y(d[e.key][t.key]), J, (n, r) => Ct(r, e.key, t.key, n), `${e.key} ${t.key}`, q[e.key])))))), v = (e, t) => ({
+	}, /* @__PURE__ */ G.createElement(c, { gap: 2 }, yt.map((t) => _(t.label, Y(f[e.key][t.key]), J, (n, r) => Ct(r, e.key, t.key, n), `${e.key} ${t.key}`, q[e.key])))))), b = (e, t) => ({
 		...e,
-		slices: e.slices.map((e, n) => n === u ? {
+		slices: e.slices.map((e, n) => n === d ? {
 			...e,
 			...t
 		} : e)
-	}), y = d.slices[u], b = ke[u], x = /* @__PURE__ */ G.createElement(s, { gap: 4 }, /* @__PURE__ */ G.createElement(r, {
+	}), x = f.slices[d], S = ke[d], ee = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(i, {
 		gap: 4,
 		wrap: !0
-	}, ke.map((e, n) => {
-		let i = !St(d.slices[n]);
+	}, ke.map((e, r) => {
+		let a = !St(f.slices[r]);
 		return /* @__PURE__ */ G.createElement(t, {
 			key: e,
 			size: "sm",
-			active: n === u,
-			"aria-pressed": n === u,
-			"aria-label": `${xt(e)}${i ? " (edited)" : ""}`,
+			active: r === d,
+			"aria-pressed": r === d,
+			"aria-label": `${xt(e)}${a ? " (edited)" : ""}`,
 			title: xt(e),
-			onClick: () => mt().getState().setSlice(n)
-		}, /* @__PURE__ */ G.createElement(r, {
+			onClick: () => mt().getState().setSlice(r)
+		}, /* @__PURE__ */ G.createElement(i, {
 			gap: 4,
 			align: "center"
-		}, /* @__PURE__ */ G.createElement("span", { style: {
-			width: 12,
-			height: 12,
-			borderRadius: 6,
-			background: Be[n],
-			display: "inline-block"
-		} }), i ? /* @__PURE__ */ G.createElement("span", { style: {
+		}, /* @__PURE__ */ G.createElement(n, {
+			colour: Be[r],
+			filled: r === d
+		}), a ? /* @__PURE__ */ G.createElement("span", { style: {
 			width: 4,
 			height: 4,
 			borderRadius: 2,
 			background: "currentColor",
 			display: "inline-block"
 		} }) : null));
-	})), /* @__PURE__ */ G.createElement(s, { gap: 2 }, g("Hue", y.hue, {
+	})), /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Hue", x.hue, {
 		min: -180,
 		max: 180,
 		step: 1,
 		defaultValue: 0
-	}, (e, t) => v(t, { hue: e }), `${b} hue`, "Turns this colour toward its neighbour, in degrees.", !1, "°"), g("Chroma", Y(y.chroma), J, (e, t) => v(t, { chroma: e / 100 }), `${b} chroma`, q.chroma), g("Saturation", Y(y.saturation), J, (e, t) => v(t, { saturation: e / 100 }), `${b} saturation`, q.saturation), g("Brilliance", Y(y.brilliance), J, (e, t) => v(t, { brilliance: e / 100 }), `${b} brilliance`, q.sliceBrilliance))), te = L.masks, S = (e, t) => ({
+	}, (e, t) => b(t, { hue: e }), `${S} hue`, "Turns this colour toward its neighbour, in degrees.", !1, "°"), _("Chroma", Y(x.chroma), J, (e, t) => b(t, { chroma: e / 100 }), `${S} chroma`, q.chroma), _("Saturation", Y(x.saturation), J, (e, t) => b(t, { saturation: e / 100 }), `${S} saturation`, q.saturation), _("Brilliance", Y(x.brilliance), J, (e, t) => b(t, { brilliance: e / 100 }), `${S} brilliance`, q.sliceBrilliance))), te = L.masks, C = (e, t) => ({
 		...e,
 		masks: {
 			...e.masks,
 			...t
 		}
-	}), C = (e) => ({
+	}), w = (e) => ({
 		min: F[e][0] * 100,
 		max: F[e][1] * 100,
 		step: e === "maskGreyFulcrum" ? .1 : 1,
 		defaultValue: Y(te[e])
-	}), w = /* @__PURE__ */ G.createElement(s, { gap: 4 }, /* @__PURE__ */ G.createElement(n, { label: "Saturation formula" }, /* @__PURE__ */ G.createElement(o, {
+	}), T = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(r, { label: "Saturation formula" }, /* @__PURE__ */ G.createElement(s, {
 		ariaLabel: "Saturation formula",
 		title: _t,
-		value: String(d.formula),
+		value: String(f.formula),
 		options: gt,
 		onChange: (e) => {
-			p({
-				...f(),
+			m({
+				...p(),
 				formula: Number(e)
-			}), m("formula");
+			}), h("formula");
 		}
-	})), /* @__PURE__ */ G.createElement(a, { title: "Fall-off" }, /* @__PURE__ */ G.createElement(s, { gap: 2 }, g("Shadows", Y(d.masks.shadowsWeight), C("shadowsWeight"), (e, t) => S(t, { shadowsWeight: e / 100 }), "shadows fall-off", "How softly the shadows mask fades into the midtones."), g("Highlights", Y(d.masks.highlightsWeight), C("highlightsWeight"), (e, t) => S(t, { highlightsWeight: e / 100 }), "highlights fall-off", "How softly the highlights mask fades into the midtones."))), /* @__PURE__ */ G.createElement(a, { title: "Fulcrum" }, /* @__PURE__ */ G.createElement(s, { gap: 2 }, g("Grey", Y(d.masks.maskGreyFulcrum), C("maskGreyFulcrum"), (e, t) => S(t, { maskGreyFulcrum: e / 100 }), "mask grey fulcrum", "Mask grey fulcrum: the grey level, as a percentage, that divides shadows from highlights in the masks."), g("White", d.masks.whiteFulcrum, {
+	})), /* @__PURE__ */ G.createElement(o, { title: "Fall-off" }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Shadows", Y(f.masks.shadowsWeight), w("shadowsWeight"), (e, t) => C(t, { shadowsWeight: e / 100 }), "shadows fall-off", "How softly the shadows mask fades into the midtones."), _("Highlights", Y(f.masks.highlightsWeight), w("highlightsWeight"), (e, t) => C(t, { highlightsWeight: e / 100 }), "highlights fall-off", "How softly the highlights mask fades into the midtones."))), /* @__PURE__ */ G.createElement(o, { title: "Fulcrum" }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Grey", Y(f.masks.maskGreyFulcrum), w("maskGreyFulcrum"), (e, t) => C(t, { maskGreyFulcrum: e / 100 }), "mask grey fulcrum", "Mask grey fulcrum: the grey level, as a percentage, that divides shadows from highlights in the masks."), _("White", f.masks.whiteFulcrum, {
 		min: F.whiteFulcrum[0],
 		max: F.whiteFulcrum[1],
 		step: .1,
 		defaultValue: te.whiteFulcrum
-	}, (e, t) => S(t, { whiteFulcrum: e }), "white fulcrum", "White fulcrum: the white level, in EV, that the Perceptual formula measures brightness against. Not used by JzAzBz.", d.formula === P.jzazbz, " EV")))), T = c.maskId !== null, E = (e) => mt().getState().setTab(e);
-	return /* @__PURE__ */ G.createElement(s, {
+	}, (e, t) => C(t, { whiteFulcrum: e }), "white fulcrum", "White fulcrum: the white level, in EV, that the Perceptual formula measures brightness against. Not used by JzAzBz.", f.formula === P.jzazbz, " EV")))), E = l.maskId !== null, ne = (e) => mt().getState().setTab(e);
+	return /* @__PURE__ */ G.createElement(c, {
 		gap: 6,
-		style: T ? void 0 : { padding: 12 }
-	}, /* @__PURE__ */ G.createElement(o, {
+		style: E ? void 0 : { padding: 12 }
+	}, /* @__PURE__ */ G.createElement(s, {
 		ariaLabel: "Saturation & Density preset",
 		value: "",
 		placeholder: "Presets",
@@ -1690,19 +1687,19 @@ function wt() {
 		})),
 		onChange: (e) => {
 			let t = ut.find((t) => t.id === e);
-			t && (p(t.params), m("preset", t.label));
+			t && (m(t.params), h("preset", t.label));
 		}
-	}), T ? /* @__PURE__ */ G.createElement(o, {
+	}), E ? /* @__PURE__ */ G.createElement(s, {
 		ariaLabel: "Saturation & Density tab",
-		value: l,
+		value: u,
 		options: ht,
-		onChange: E
-	}) : /* @__PURE__ */ G.createElement(i, {
+		onChange: ne
+	}) : /* @__PURE__ */ G.createElement(a, {
 		size: "sm",
-		value: l,
+		value: u,
 		options: ht,
-		onChange: E
-	}), l === "global" ? ee : null, l === "tones" ? _ : null, l === "slices" ? x : null, l === "masks" ? w : null);
+		onChange: ne
+	}), u === "global" ? v : null, u === "tones" ? y : null, u === "slices" ? ee : null, u === "masks" ? T : null);
 }
 //#endregion
 //#region src/stage.ts
@@ -1760,15 +1757,15 @@ function At() {
 }
 var jt = ne / E - re, Mt = E ** +ae, Nt = Q(Math.PI), Pt = Q(2 * Math.PI), Ft = `
 vec3 sdYrgFromLms(vec3 lms) {
-  float sdy = ${Q(b[0])} * lms.x + ${Q(b[1])} * lms.y;
+  float sdy = ${Q(x[0])} * lms.x + ${Q(x[1])} * lms.y;
   float a = lms.x + lms.y + lms.z;
   vec3 n = a == 0.0 ? vec3(0.0) : lms / a;
-  vec3 rgb = ${Z(_)} * n;
+  vec3 rgb = ${Z(v)} * n;
   return vec3(sdy, rgb.x, rgb.y);
 }
 vec3 sdLmsFromYrg(vec3 yrg) {
-  vec3 lms = ${Z(ee)} * vec3(yrg.y, yrg.z, 1.0 - yrg.y - yrg.z);
-  float denom = ${Q(b[0])} * lms.x + ${Q(b[1])} * lms.y;
+  vec3 lms = ${Z(_)} * vec3(yrg.y, yrg.z, 1.0 - yrg.y - yrg.z);
+  float denom = ${Q(x[0])} * lms.x + ${Q(x[1])} * lms.y;
   return lms * (denom == 0.0 ? 0.0 : yrg.x / denom);
 }
 
@@ -1823,11 +1820,11 @@ ${Array.from({ length: 6 }, (e, t) => `  ${t < 3 ? `lo.${"xyz"[t]}` : `hi.${"xyz
 
 // gamut_check_Yrg: the chroma clipped so rg stays inside Yrg's triangle.
 float sdGamutCheckYrg(float c, vec2 hue) {
-  vec2 rg = c * hue + vec2(${Q(x[0])}, ${Q(x[1])});
+  vec2 rg = c * hue + vec2(${Q(S[0])}, ${Q(S[1])});
   float m = c;
-  if (rg.x < 0.0) m = min(${Q(-x[0])} / hue.x, m);
-  if (rg.y < 0.0) m = min(${Q(-x[1])} / hue.y, m);
-  if (rg.x + rg.y > 1.0) m = min(${Q(1 - x[0] - x[1])} / (hue.x + hue.y), m);
+  if (rg.x < 0.0) m = min(${Q(-S[0])} / hue.x, m);
+  if (rg.y < 0.0) m = min(${Q(-S[1])} / hue.y, m);
+  if (rg.x + rg.y > 1.0) m = min(${Q(1 - S[0] - S[1])} / (hue.x + hue.y), m);
   return m;
 }
 
@@ -2044,8 +2041,8 @@ vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
 {
   if (sdActive != 0) {
     vec3 sdRgb = max(${Z(d)} * lin, vec3(0.0));
-    vec3 sdYrg = sdYrgFromLms(${Z(v)} * sdRgb);
-    vec2 sdRg = sdYrg.yz - vec2(${Q(x[0])}, ${Q(x[1])});
+    vec3 sdYrg = sdYrgFromLms(${Z(y)} * sdRgb);
+    vec2 sdRg = sdYrg.yz - vec2(${Q(S[0])}, ${Q(S[1])});
     float sdC = length(sdRg);
     vec2 sdHue = sdC != 0.0 ? sdRg / sdC : vec2(1.0, 0.0);
     float sdY = max(sdYrg.x, 0.0);
@@ -2064,7 +2061,7 @@ vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
     float sdBoost = sdChroma.x + dot(sdChroma.yzw, sdOp) + sdK.y;
     float sdVib = sdVibrance != 0.0 ? sdVibrance * (1.0 - sdPow(sdC, abs(sdVibrance))) : 0.0;
     sdC = sdGamutCheckYrg(sdC * max(1.0 + sdBoost + sdVib, 0.0), sdHue);
-    vec3 sdXyz = ${Z(g)} * sdLmsFromYrg(vec3(sdY, sdC * sdHue + vec2(${Q(x[0])}, ${Q(x[1])})));
+    vec3 sdXyz = ${Z(g)} * sdLmsFromYrg(vec3(sdY, sdC * sdHue + vec2(${Q(S[0])}, ${Q(S[1])})));
 
     float sdSat = sdSaturation.x + dot(sdSaturation.yzw, sdOp) + sdK.z;
     float sdBril = sdBrilliance.x + dot(sdBrilliance.yzw, sdOp) + sdK.w;
@@ -2088,7 +2085,7 @@ vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
       float sdMax = sdLutValue(texelFetch(sdLut, ivec2(int(sdQ.x), 0), 0).zw, texelFetch(sdLut, ivec2(int(sdQ.y), 0), 0).zw, sdQ, ${Q(1 / $.ucs)});
       sdXyz = sdUcsGamut(sdCb, sdDir, sdMax, sdLw);
     }
-    lin = ${Z(f)} * max(${Z(y)} * sdXyz, vec3(0.0));
+    lin = ${Z(f)} * max(${Z(b)} * sdXyz, vec3(0.0));
   }
 }
 `, Lt = {

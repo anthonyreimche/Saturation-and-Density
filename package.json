@@ -1,7 +1,7 @@
 {
   "name": "safelight-saturation-density",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Saturation & Density extension for Safelight: chroma, vibrance, perceptual saturation and brilliance by tone, plus colour slices.",
   "type": "module",
   "scripts": {

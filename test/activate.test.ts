@@ -32,8 +32,8 @@ describe("activate", () => {
     expect(manifest.license).toBe("GPL-3.0-or-later");
   });
 
-  it("needs the core that derives sdActive and reads display", () => {
-    expect(manifest.minAppVersion).toBe("3.2.10");
+  it("needs the core with the kit's ColourMark", () => {
+    expect(manifest.minAppVersion).toBe("3.2.11");
   });
 
   it("never names another program in the manifest or the package", () => {

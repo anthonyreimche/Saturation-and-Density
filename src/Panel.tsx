@@ -93,7 +93,7 @@ interface Range {
 
 export function SaturationDensityPanel() {
   const { Slider } = api.components;
-  const { Button, Field, Row, SegmentedControl, Section, Select, Stack } = api.ui;
+  const { Button, ColourMark, Field, Row, SegmentedControl, Section, Select, Stack } = api.ui;
   const scope = api.develop.useParamScope();
   const tab = store()((s) => s.tab);
   const sliceIndex = store()((s) => s.slice);
@@ -176,7 +176,7 @@ export function SaturationDensityPanel() {
               onClick={() => store().getState().setSlice(i)}
             >
               <Row gap={4} align="center">
-                <span style={{ width: 12, height: 12, borderRadius: 6, background: SLICE_SWATCHES[i], display: "inline-block" }} />
+                <ColourMark colour={SLICE_SWATCHES[i]} filled={i === sliceIndex} />
                 {edited ? <span style={{ width: 4, height: 4, borderRadius: 2, background: "currentColor", display: "inline-block" }} /> : null}
               </Row>
             </Button>

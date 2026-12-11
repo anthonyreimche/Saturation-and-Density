@@ -4,7 +4,7 @@
 //
 // Import its types with `import type`. It declares a few of the host's
 // functions for their types only; reach those through `api`.
-// Safelight 3.2.10. GPL-3.0-only.
+// Safelight 3.2.11. GPL-3.0-only.
 
 import type { ButtonHTMLAttributes, CSSProperties, ComponentType, DOMAttributes, DragEvent, InputHTMLAttributes, JSX, KeyboardEvent, MemoExoticComponent, MouseEvent, MouseEventHandler, ReactNode, Ref, RefObject, TextareaHTMLAttributes } from "react";
 import type { StoreApi, UseBoundStore } from "zustand";
@@ -1278,7 +1278,9 @@ export interface TextureRequirement {
      *  the photo's id (api.setStageTexture's `variant`, or a provider's), unless
      *  the photo's bag names another. A photo whose variant has no data draws
      *  the texture with none, never another photo's. Ids that aren't variant
-     *  names name none. Needs Safelight 3.2.7. */
+     *  names name none. A frame that leaves the stage dormant (dormantWhen),
+     *  masks included, names none and waits for no provider (3.2.10). Needs
+     *  Safelight 3.2.7. */
     perPhoto?: boolean;
     width?: number;
     height?: number;
@@ -1895,32 +1897,38 @@ export interface ProcessingStageContribution {
      *  extension's row says it is off. Needs Safelight 3.2.9. */
     deriveUniforms?(values: Readonly<Record<string, UniformValue>>): Record<string, UniformValue>;
     /** Works out the stage's `computed` uniforms (UniformDeclaration.computed)
-     *  for a photo rendered from its stored edit while it isn't open in Develop:
-     *  an export, a batch export or `api.export.renderPhotos`. Such a photo holds
-     *  only what was stored when it was last open, so one never opened has none,
-     *  and one pasted onto holds its old ones. Return the values by uniform key,
-     *  inline or in a pass, as you would write them for the open photo; return
-     *  null to draw what the photo has stored. Keys that aren't the stage's
-     *  computed uniforms, and values that don't fit their type, are dropped with
-     *  a warning, as is everything after a throw or a rejection.
+     *  for a photo rendered outside Develop. It runs for every such render:
+     *  grid thumbnails, the Library histogram, exports, batch exports and
+     *  `api.export.renderPhotos`, `api.develop.renderPhotoFrame` and
+     *  `renderPhotoFloatFrame` frames, and `slu` frames. Such a photo holds only
+     *  what was stored when it was last open, so one never opened has none, and
+     *  one pasted onto or given a preset holds its old ones. Return the values by
+     *  uniform key, inline or in a pass, as you would write them for the open
+     *  photo; return null to draw what the photo has stored. Keys that aren't the
+     *  stage's computed uniforms, and values that don't fit their type, are
+     *  dropped with a warning, as is everything after a throw or a rejection,
+     *  or an answer later than 30 s.
      *
-     *  It runs once per photo per render, after the photo is decoded. Every stage
+     *  It runs once per photo per render, before the photo is drawn. Every stage
      *  of a render is handed the same `input` for a photo, so stages that share a
      *  result (one lens profile behind several stages) can keep it, keyed by the
-     *  input. Nothing it returns is stored, and the photo open in Develop draws
-     *  the values its extension works out there instead. Needs Safelight 3.2.10;
-     *  older builds ignore it. */
+     *  input. A render it begins of the same photo draws the bag it is handed
+     *  without asking again. Nothing it returns is stored, and the photo open in
+     *  Develop draws the values its extension works out there instead, except in
+     *  an `slu` frame. Needs Safelight 3.2.10; older builds ignore it. */
     computeUniforms?(input: ComputeUniformsInput): Record<string, UniformValue> | null | undefined | Promise<Record<string, UniformValue> | null | undefined>;
 }
 
 /** What a stage's computeUniforms is handed for one photo. Needs Safelight 3.2.10. */
 export interface ComputeUniformsInput {
     photo: CatalogPhoto;
-    /** The photo's stored bag, at its history cursor: your own keys (a mode,
-     *  a picked profile) among it. */
+    /** The bag the render draws: the photo's stored bag at its history cursor,
+     *  or the one handed to `renderPhotoFrame`, your own keys (a mode, a picked
+     *  profile) among it. */
     paramBag: Readonly<Record<string, unknown>>;
     /** The decoded photo's size in pixels, as Develop's `sourceSize.fullWidth`
-     *  and `fullHeight` give it for the open photo. */
+     *  and `fullHeight` give it for the open photo; the photo's size as the
+     *  catalogue holds it for a render drawn from a source it already holds. */
     sourceSize: {
         width: number;
         height: number;
@@ -1928,7 +1936,8 @@ export interface ComputeUniformsInput {
     /** The native-resolution centre of the decode, as `api.develop.readSourceSample`
      *  answers for the open photo, or null where the render has none (a non-RAW
      *  photo, a camera preview drawn in the RAW's place). Read once per photo,
-     *  however many stages ask. */
+     *  however many stages ask; a render that holds no decode reads one only
+     *  when this is called. */
     readSourceSample(): Promise<SourceSample | null>;
 }
 
@@ -2205,6 +2214,12 @@ export interface PanelHeaderContext {
      *  (PanelContribution.switch), so an accessory offering an on/off of its own
      *  can leave that panel out. Needs Safelight 3.2.10. */
     hasSwitch: boolean;
+    /** The name of the tone mapper the open photo draws with while this panel
+     *  is previewed off, when previewing it off swaps the photo's tone mapper
+     *  (a tone-mapper panel such as a film look): what a preview eye's tooltip
+     *  should name, since that view isn't the photo before the edit. Null
+     *  otherwise. Needs Safelight 3.2.11; older builds leave it undefined. */
+    offTransform: string | null;
 }
 
 /** A control rendered in EVERY panel's dock header (to the left of the title),
@@ -4992,6 +5007,9 @@ export interface AppSettings {
     /** Floating dock panels can be given a height by their bottom edge and
      *  corner. Needs Safelight 3.2.8. */
     floatPanelHeight: boolean;
+    /** A dot marks a dock panel whose effect changes the open photo, or a
+     *  selected one in the Library. Needs Safelight 3.2.11. */
+    panelEffectDots: boolean;
     /** What `Section` does with its body while its `enabled` is false:
      *  "hide", the default, or "dim", greyed out and out of reach. Preferences ▸
      *  Interface ▸ Switched-off effects. Needs Safelight 3.2.10. */
@@ -8090,6 +8108,9 @@ export interface SegmentedControlProps {
     /** Every option dimmed and out of reach of the pointer and keyboard; their
      *  tooltips still show. Needs Safelight 3.2.9. */
     disabled?: boolean;
+    /** Names the options as a group to a screen reader, such as "Mode". Needs
+     *  Safelight 3.2.10. */
+    ariaLabel?: string;
 }
 
 export interface TabOption {
@@ -8134,8 +8155,23 @@ export interface ColourSwatchesProps {
     /** Every swatch dimmed and out of reach of the pointer and keyboard; their
      *  tooltips still show. */
     disabled?: boolean;
-    /** Names the row as a group to a screen reader. */
+    /** Names the row as a radio group to a screen reader. */
     ariaLabel?: string;
+}
+
+/** A coloured marker, such as a colour label, a mixer's colour or a status:
+ *  a thin ring in its colour, filled only for the one that is chosen or on.
+ *  Needs Safelight 3.2.11. */
+export interface ColourMarkProps {
+    /** Any CSS colour, a theme token's var() included. */
+    colour: string;
+    /** Filled in its colour: the chosen or active one. */
+    filled?: boolean;
+    /** Its width and height in px; 10 by default. */
+    size?: number;
+    /** A tooltip. The mark itself is hidden from a screen reader, so name what
+     *  it marks in the control or text beside it. */
+    title?: string;
 }
 
 /** A hex colour as a small swatch that opens a picker in a popover. Needs
@@ -8564,18 +8600,27 @@ export interface UIKit {
      *  and a mixed state for a choice that holds for only some of what it
      *  covers. Needs Safelight 3.2.9. */
     Checkbox: (props: CheckboxProps) => JSX.Element;
+    /** A row of options, one chosen. It is a radio group: one tab stop, and
+     *  from 3.2.10 the arrow keys, Home and End move through the options and
+     *  choose, so they never step the photo while an option has focus. */
     SegmentedControl: (props: SegmentedControlProps) => JSX.Element;
     /** A tab strip over a view, the chosen tab underlined in the accent; see
      *  TabsProps. Needs Safelight 3.2.10. */
     Tabs: (props: TabsProps) => JSX.Element;
     /** The eyedropper button, core's icon and the label "Picker". Needs Safelight 3.2.10. */
     PickerButton: (props: PickerButtonProps) => JSX.Element;
-    /** A row of colour swatches, one chosen. Needs Safelight 3.2.10. */
+    /** A row of colour swatches, one chosen: a radio group like
+     *  `SegmentedControl`. Needs Safelight 3.2.10. */
     ColourSwatches: (props: ColourSwatchesProps) => JSX.Element;
     /** A hex colour as a small swatch that shows it at its own opacity and
      *  opens a picker in a popover, with an opacity bar for `alpha`. Needs
      *  Safelight 3.2.10. */
     ColourSwatchPicker: (props: ColourSwatchPickerProps) => JSX.Element;
+    /** A coloured marker: a ring in its colour, filled when `filled`, as
+     *  `ColourSwatches` and the colour labels draw theirs. Use it for any
+     *  coloured dot, so colour stays a thin line beside the photo. Needs
+     *  Safelight 3.2.11. */
+    ColourMark: (props: ColourMarkProps) => JSX.Element;
     Field: (props: FieldProps) => JSX.Element;
     Section: (props: SectionProps) => JSX.Element | null;
     Card: (props: CardProps) => JSX.Element;
@@ -8591,7 +8636,12 @@ export interface UIKit {
      *  `notify`. Needs Safelight 3.2.9. */
     Callout: (props: CalloutProps) => JSX.Element;
     /** A list of `ListRow`s, as an ordered list with 2px between rows. Needs
-     *  Safelight 3.2.9. */
+     *  Safelight 3.2.9. From 3.2.10 it is a grid to the keyboard: one tab stop,
+     *  ↑/↓ to the next or previous row (a group's header included), Home and
+     *  End to the first and last, ←/→ along a row's switch, main button,
+     *  actions and ✕. A focused row keeps those keys from the app, so they
+     *  never step the photo; leave them to the List rather than handling them
+     *  on the rows. */
     List: (props: ListProps) => JSX.Element;
     /** A row in a panel's list, such as a history step, a preset, a keyword
      *  with its count or a mask layer: one main button holding the label, with
@@ -8656,6 +8706,10 @@ export interface NodeCurvePlot {
     height: number;
     x(value: number): number;
     y(value: number): number;
+    /** Whether Colour in controls is on. Decorative colour, such as a field of
+     *  hues or a tint behind the plot, must follow it and stay plain while it is
+     *  off; data colours, such as a histogram or a channel's curve, don't. */
+    decorativeColour: boolean;
 }
 
 /** How a value 0..1 sits along the plot's axes: `toPlot` maps it to 0..1
@@ -8843,6 +8897,10 @@ export interface BandCurvePlot {
     height: number;
     x(position: number): number;
     y(value: number): number;
+    /** Whether Colour in controls is on. Decorative colour, such as a field of
+     *  hues or a tint behind the plot, must follow it and stay plain while it is
+     *  off; data colours, such as a histogram or a channel's curve, don't. */
+    decorativeColour: boolean;
 }
 
 /** Words for the plot's edges, such as "coarse" and "fine" across and

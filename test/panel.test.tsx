@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { activate } from "../src/index";
-import { DEFAULT_PARAMS, FORMULAS, SLICE_NAMES, type Params } from "../src/model";
+import { DEFAULT_PARAMS, FORMULAS, SLICE_NAMES, SLICE_SWATCHES, type Params } from "../src/model";
 import { SaturationDensityPanel } from "../src/Panel";
 import { PARAM_KEYS, bagPatch, qualified, readParams, resetPatch } from "../src/params";
 import { PRESETS } from "../src/presets";
@@ -210,6 +210,17 @@ describe("slices", () => {
     const { slider, tab } = setup();
     tab("Slices");
     expect(slider("Hue")).toMatchObject({ min: -180, max: 180, defaultValue: 0 });
+  });
+
+  it("mark each slice with the kit's ring in its colour, filled for the chosen one (#369)", () => {
+    const { tab } = setup();
+    tab("Slices");
+    const blue = screen.getByRole("button", { name: /^blue/i });
+    act(() => void fireEvent.click(blue));
+    const mark = (b: HTMLElement) => b.querySelector("[data-mark]") as HTMLElement;
+    expect(mark(blue).getAttribute("data-mark")).toBe(SLICE_SWATCHES[4]);
+    expect(mark(blue).getAttribute("data-filled")).toBe("true");
+    expect(mark(screen.getByRole("button", { name: /^red/i })).getAttribute("data-filled")).toBe("false");
   });
 
   it("mark the slices that are not neutral", () => {
