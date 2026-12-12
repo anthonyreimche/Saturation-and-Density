@@ -27,6 +27,10 @@ Saturation and Brilliance rotate each colour in a lightness and chroma plane. **
 - The extension runs in Safelight's scene-linear phase. Unless the display transform sets `skipToneShoulder`, it sees highlights that the tone shoulder has already rolled off, so it acts on bright highlights after they have been compressed.
 - The first nudge of any control turns on gamut mapping, which can shift very saturated colours a little.
 
+## Languages
+
+From 1.2.0, on Safelight 3.2.11 or newer, the panel follows Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text. Undo's step names stay in English, because they are saved with the edit.
+
 ## Credits
 
 The chroma, vibrance, saturation, brilliance and mask maths are ported from darktable's color balance rgb (Aurélien Pierre and the darktable developers). Perceptual brilliance departs from it on purpose: darktable scales UCS lightness, which tops out as luminance grows, so bright areas gained far more than dark ones and bloomed to white; here brilliance scales compressed luminance instead. The colour slices are original to this extension.

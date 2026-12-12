@@ -102,6 +102,7 @@ export function SaturationDensityPanel() {
   const apply = (next: Params) => scope.setParams(bagPatch(next));
   const commit = (what: string, detail?: string) => scope.commit(`Saturation & Density: ${what}`, detail ? { detail } : undefined);
   const lastShown = React.useRef(0);
+  const t = api.i18n.useT();
 
   const slider = (
     label: string,
@@ -115,15 +116,16 @@ export function SaturationDensityPanel() {
   ) => (
     <Slider
       key={`${label}-${what}`}
-      label={label}
+      label={t(label)}
       {...range}
       value={snap(value, range.step)}
-      title={tip}
+      title={tip && t(tip)}
       disabled={disabled}
       onChange={(v) => {
         lastShown.current = v;
         apply(write(v, live()));
       }}
+      // Undo's step names and details are stored with the edit, so they stay English.
       onCommit={() => commit(what, `${titleCase(what)} ${lastShown.current}${unit}`)}
     />
   );
@@ -142,10 +144,10 @@ export function SaturationDensityPanel() {
   const tonesTab = (
     <Stack gap={4}>
       {EFFECTS.map((e) => (
-        <Section key={e.key} title={e.title}>
+        <Section key={e.key} title={t(e.title)}>
           <Stack gap={2}>
-            {TONES.map((t) =>
-              slider(t.label, percent(p[e.key][t.key]), FRACTION, (v, c) => withTone(c, e.key, t.key, v), `${e.key} ${t.key}`, TIPS[e.key]),
+            {TONES.map((tone) =>
+              slider(tone.label, percent(p[e.key][tone.key]), FRACTION, (v, c) => withTone(c, e.key, tone.key, v), `${e.key} ${tone.key}`, TIPS[e.key]),
             )}
           </Stack>
         </Section>
@@ -171,8 +173,8 @@ export function SaturationDensityPanel() {
               size="sm"
               active={i === sliceIndex}
               aria-pressed={i === sliceIndex}
-              aria-label={`${titleCase(name)}${edited ? " (edited)" : ""}`}
-              title={titleCase(name)}
+              aria-label={edited ? t("{name} (edited)", { name: t(titleCase(name)) }) : t(titleCase(name))}
+              title={t(titleCase(name))}
               onClick={() => store().getState().setSlice(i)}
             >
               <Row gap={4} align="center">
@@ -212,19 +214,19 @@ export function SaturationDensityPanel() {
 
   const masksTab = (
     <Stack gap={4}>
-      <Field label="Saturation formula">
+      <Field label={t("Saturation formula")}>
         <Select
-          ariaLabel="Saturation formula"
-          title={FORMULA_TIP}
+          ariaLabel={t("Saturation formula")}
+          title={t(FORMULA_TIP)}
           value={String(p.formula)}
-          options={FORMULA_OPTIONS}
+          options={FORMULA_OPTIONS.map((o) => ({ ...o, label: t(o.label) }))}
           onChange={(v) => {
             apply({ ...live(), formula: Number(v) as Formula });
             commit("formula");
           }}
         />
       </Field>
-      <Section title="Fall-off">
+      <Section title={t("Fall-off")}>
         <Stack gap={2}>
           {slider(
             "Shadows",
@@ -244,7 +246,7 @@ export function SaturationDensityPanel() {
           )}
         </Stack>
       </Section>
-      <Section title="Fulcrum">
+      <Section title={t("Fulcrum")}>
         <Stack gap={2}>
           {slider(
             "Grey",
@@ -271,6 +273,7 @@ export function SaturationDensityPanel() {
 
   const inMask = scope.maskId !== null;
   const setTab = (v: string) => store().getState().setTab(v as Tab);
+  const tabs = TABS.map((o) => ({ ...o, label: t(o.label) }));
 
   // A mask's copy sits in the mask card, which insets its body already. Four
   // tabs overflow that card under Larger text, and core's strip scrolls rather
@@ -278,10 +281,10 @@ export function SaturationDensityPanel() {
   return (
     <Stack gap={6} style={inMask ? undefined : { padding: 12 }}>
       <Select
-        ariaLabel="Saturation & Density preset"
+        ariaLabel={t("Saturation & Density preset")}
         value=""
-        placeholder="Presets"
-        options={PRESETS.map((pr) => ({ value: pr.id, label: pr.label }))}
+        placeholder={t("Presets")}
+        options={PRESETS.map((pr) => ({ value: pr.id, label: t(pr.label) }))}
         onChange={(id) => {
           const preset = PRESETS.find((pr) => pr.id === id);
           if (!preset) return;
@@ -290,9 +293,9 @@ export function SaturationDensityPanel() {
         }}
       />
       {inMask ? (
-        <Select ariaLabel="Saturation & Density tab" value={tab} options={TABS} onChange={setTab} />
+        <Select ariaLabel={t("Saturation & Density tab")} value={tab} options={tabs} onChange={setTab} />
       ) : (
-        <SegmentedControl size="sm" value={tab} options={TABS} onChange={setTab} />
+        <SegmentedControl size="sm" value={tab} options={tabs} onChange={setTab} />
       )}
       {tab === "global" ? globalTab : null}
       {tab === "tones" ? tonesTab : null}

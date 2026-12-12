@@ -1,7 +1,7 @@
 {
   "id": "saturation-density",
   "name": "Saturation & Density",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Chroma, vibrance, perceptual saturation and brilliance by tone, with subtractive density and colour slices.",
   "author": "Anthony Reimche",
   "main": "dist/index.js",
@@ -9,5 +9,8 @@
   "categories": ["Develop", "Color"],
   "keywords": ["saturation", "density", "chroma", "vibrance", "brilliance", "jzazbz", "colour slices"],
   "repository": "anthonyreimche/Saturation-and-Density",
-  "minAppVersion": "3.2.11"
+  "minAppVersion": "3.2.11",
+  "languages": {
+    "available": ["fr", "de", "zh-Hans", "zh-Hant"]
+  }
 }

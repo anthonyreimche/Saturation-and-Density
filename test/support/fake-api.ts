@@ -50,6 +50,7 @@ type FakeMembers = Pick<
   | "registerSlot"
   | "unregisterSlot"
   | "setStageTexture"
+  | "i18n"
 > & {
   components: Pick<SafelightAPI["components"], "Slider" | "PickerIcon">;
   cursors: Pick<SafelightAPI["cursors"], "resolve">;
@@ -91,9 +92,23 @@ export interface Rig {
   floatRenders: FloatRender[];
   /** Marks a settled render, as the host's histogram update does. */
   settle(): void;
+  /** Every key the extension asked api.i18n for, in any language. */
+  asked: Set<string>;
 }
 
-export function fakeApi(initial: Record<string, unknown> = {}): Rig {
+/** Fills `{name}` placeholders the way core does; plural forms aren't needed here. */
+const fill = (text: string, values?: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (token, name: string) => (values?.[name] === undefined ? token : String(values[name])));
+
+export function fakeApi(
+  initial: Record<string, unknown> = {},
+  { language = "en", messages = {} as Record<string, string> } = {},
+): Rig {
+  const asked = new Set<string>();
+  const t = (key: string, values?: Readonly<Record<string, string | number>>): string => {
+    asked.add(key);
+    return fill(messages[key] ?? key, values);
+  };
   const panels: PanelContribution[] = [];
   const stages: ProcessingStageContribution[] = [];
   const slots: SlotContribution[] = [];
@@ -171,6 +186,13 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
     registerSlot: (c) => void slots.push(c),
     unregisterSlot: (id) => void unregistered.push(id),
     setStageTexture: (stageId, key, tex) => void textures.set(`${stageId}.${key}`, tex),
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
+    },
     components: { Slider, PickerIcon: () => React.createElement("i", { "data-icon": "picker" }) },
     cursors: { resolve: (token) => token },
     develop: {
@@ -207,6 +229,7 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
         if (!props) throw new Error("a slider without props");
         return props;
       }),
+    asked,
   };
 }
 

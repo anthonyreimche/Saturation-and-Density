@@ -131,9 +131,9 @@ var c = s([
 	0,
 	0,
 	1.03092784
-], y = n(h, n(p, l)), b = n(u, m), x = [.68990272, .34832189], S = [.21902143, .54371398];
-function ee(t) {
-	let n = x[0] * t[0] + x[1] * t[1], r = t[0] + t[1] + t[2], i = e(v, r === 0 ? [
+], y = n(h, n(p, l)), ee = n(u, m), b = [.68990272, .34832189], x = [.21902143, .54371398];
+function S(t) {
+	let n = b[0] * t[0] + b[1] * t[1], r = t[0] + t[1] + t[2], i = e(v, r === 0 ? [
 		0,
 		0,
 		0
@@ -149,7 +149,7 @@ function ee(t) {
 	];
 }
 function te(e) {
-	let t = e[1] - S[0], n = e[2] - S[1], r = Math.sqrt(n * n + t * t);
+	let t = e[1] - x[0], n = e[2] - x[1], r = Math.sqrt(n * n + t * t);
 	return [
 		e[0],
 		r,
@@ -157,14 +157,14 @@ function te(e) {
 		r === 0 ? 0 : n / r
 	];
 }
-function C(n) {
-	let r = te(ee(e(y, t(n, (e) => Math.max(e, 0)))));
+function ne(n) {
+	let r = te(S(e(y, t(n, (e) => Math.max(e, 0)))));
 	return {
 		hue: Math.atan2(r[3], r[2]),
 		chroma: r[1]
 	};
 }
-var w = 1.15, T = .66, E = .8359375, ne = 18.8515625, re = 18.6875, ie = .159301758, ae = 134.034375, D = -.56, oe = 16295499532821565e-27, se = [
+var C = 1.15, w = .66, re = .8359375, ie = 18.8515625, T = 18.6875, E = .159301758, ae = 134.034375, D = -.56, oe = 16295499532821565e-27, se = [
 	.41478972,
 	.579999,
 	.014648,
@@ -204,41 +204,41 @@ var w = 1.15, T = .66, E = .8359375, ne = 18.8515625, re = 18.6875, ie = .159301
 	-.0909828109828475,
 	-.3127282905230739,
 	1.5227665613052603
-], de = [.31271, .32902], fe = 11754943508222875e-54, O = Math.fround(2.098883786377), pe = Math.fround(2.09885), me = .631651345306265, he = 1.12426773749357, ge = 1.5831518565279648, _e = 15.932993652962535, ve = .6523997524738018, ye = .6007557017508491, be = .8322850678616855, k = 1.33654221029386, xe = [
+], de = [.31271, .32902], fe = 11754943508222875e-54, pe = Math.fround(2.098883786377), me = Math.fround(2.09885), he = .631651345306265, ge = 1.12426773749357, _e = 1.5831518565279648, ve = 15.932993652962535, ye = .6523997524738018, be = .6007557017508491, xe = .8322850678616855, O = 1.33654221029386, Se = [
 	-.783941002840055,
 	.745273540913283,
 	.318707282433486
-], Se = [
+], Ce = [
 	.277512987809202,
 	-.205375866083878,
 	2.16743692732158
-], Ce = [
+], we = [
 	.153836578598858,
 	-.165478376301988,
 	.291320554395942
-], A = [1.39656225667, 1.4513954287], j = [1.49217352929, 1.52488637914], M = [
+], k = [1.39656225667, 1.4513954287], A = [1.49217352929, 1.52488637914], j = [
 	-1.124983854323892,
 	-.980483721769325,
 	1.86323315098672,
 	1.971853092390862
-], N = [
+], M = [
 	-5.037522385190711,
 	-2.504856328185843,
 	4.760029407436461,
 	2.874012963239247
-], we = [
+], Te = [
 	.167171472114775,
 	-.150959086409163,
 	.940254742367256
-], Te = [
+], Ee = [
 	.141299802443708,
 	-.155185060382272,
 	1
-], Ee = [
+], De = [
 	-.00801531300850582,
 	-.00843312433578007,
 	-.0256325967652889
-], De = [
+], Oe = [
 	2.66693258,
 	2.66821098,
 	2.65449762,
@@ -751,7 +751,7 @@ var w = 1.15, T = .66, E = .8359375, ne = 18.8515625, re = 18.6875, ie = .159301
 	2.66674566,
 	2.65359664,
 	2.64962316
-], Oe = [
+], ke = [
 	.000471170439,
 	.000467502541,
 	.000462795113,
@@ -1264,15 +1264,15 @@ var w = 1.15, T = .66, E = .8359375, ne = 18.8515625, re = 18.6875, ie = .159301
 	.000482967735,
 	.000477595459,
 	.000473716849
-], P = Object.freeze({
+], N = Object.freeze({
 	jzazbz: 0,
 	perceptual: 1
-}), F = Object.freeze({
+}), P = Object.freeze({
 	shadowsWeight: [0, 3],
 	highlightsWeight: [0, 3],
 	maskGreyFulcrum: [0, 1],
 	whiteFulcrum: [-16, 16]
-}), ke = [
+}), Ae = [
 	"red",
 	"yellow",
 	"green",
@@ -1280,34 +1280,34 @@ var w = 1.15, T = .66, E = .8359375, ne = 18.8515625, re = 18.6875, ie = .159301
 	"blue",
 	"magenta",
 	"skin"
-], I = ke.length, Ae = Object.freeze({
+], F = Ae.length, je = Object.freeze({
 	global: 0,
 	shadows: 0,
 	midtones: 0,
 	highlights: 0
-}), je = Object.freeze({
+}), Me = Object.freeze({
 	hue: 0,
 	chroma: 0,
 	saturation: 0,
 	brilliance: 0
-}), L = Object.freeze({
-	formula: P.perceptual,
-	chroma: Ae,
+}), I = Object.freeze({
+	formula: N.perceptual,
+	chroma: je,
 	vibrance: 0,
-	saturation: Ae,
-	brilliance: Ae,
+	saturation: je,
+	brilliance: je,
 	masks: Object.freeze({
 		shadowsWeight: 1,
 		highlightsWeight: 1,
 		maskGreyFulcrum: .1845,
 		whiteFulcrum: 0
 	}),
-	slices: Object.freeze(Array.from({ length: I }, () => je))
-}), Me = (e) => e.global === 0 && e.shadows === 0 && e.midtones === 0 && e.highlights === 0;
-function Ne(e) {
-	return Me(e.chroma) && Me(e.saturation) && Me(e.brilliance) && e.vibrance === 0 && e.slices.every((e) => e.hue === 0 && e.chroma === 0 && e.saturation === 0 && e.brilliance === 0);
+	slices: Object.freeze(Array.from({ length: F }, () => Me))
+}), Ne = (e) => e.global === 0 && e.shadows === 0 && e.midtones === 0 && e.highlights === 0;
+function Pe(e) {
+	return Ne(e.chroma) && Ne(e.saturation) && Ne(e.brilliance) && e.vibrance === 0 && e.slices.every((e) => e.hue === 0 && e.chroma === 0 && e.saturation === 0 && e.brilliance === 0);
 }
-var Pe = .4101205819200422, Fe = 1e-6, Ie = [
+var Fe = .4101205819200422, Ie = 1e-6, Le = [
 	[
 		1,
 		0,
@@ -1338,11 +1338,11 @@ var Pe = .4101205819200422, Fe = 1e-6, Ie = [
 		0,
 		1
 	]
-], Le = [
+], Re = [
 	.693872,
 	.351533,
 	.223228
-], Re = (t) => C(e(d, t)), ze = [...Ie, Le].map((e) => Re(e).hue), Be = [
+], ze = (t) => ne(e(d, t)), Be = [...Le, Re].map((e) => ze(e).hue), Ve = [
 	"#e0403a",
 	"#e0c83a",
 	"#4cc048",
@@ -1350,14 +1350,14 @@ var Pe = .4101205819200422, Fe = 1e-6, Ie = [
 	"#4a62e0",
 	"#c84ad0",
 	"#d9a082"
-], R = 2 * Math.PI, Ve = (e) => e - R * Math.floor((e + Math.PI) / R), He = ze.slice(0, 6).map((e, t, n) => {
-	let r = n.filter((e, n) => n !== t).map((t) => Ve(t - e)), i = Math.min(...r.map((e) => e > 0 ? e : e + R));
-	return [Math.min(...r.map((e) => e < 0 ? -e : R - e)), i];
-}), Ue = [.004, .025], We = 30 * Math.PI / 180, z = Re(Le).chroma, Ge = [
-	.2 * z,
-	.5 * z,
-	1.8 * z,
-	3 * z
+], L = 2 * Math.PI, He = (e) => e - L * Math.floor((e + Math.PI) / L), Ue = Be.slice(0, 6).map((e, t, n) => {
+	let r = n.filter((e, n) => n !== t).map((t) => He(t - e)), i = Math.min(...r.map((e) => e > 0 ? e : e + L));
+	return [Math.min(...r.map((e) => e < 0 ? -e : L - e)), i];
+}), We = [.004, .025], Ge = 30 * Math.PI / 180, R = ze(Re).chroma, z = [
+	.2 * R,
+	.5 * R,
+	1.8 * R,
+	3 * R
 ], Ke = 1e-30, qe = "saturation-density", B = `${qe}.scene`, Je = [
 	"sdFormula",
 	"sdActive",
@@ -1383,11 +1383,11 @@ var Pe = .4101205819200422, Fe = 1e-6, Ie = [
 	e.saturation,
 	e.brilliance
 ]), Ze = [-1, 1], Qe = [-1, 1], $e = Array.from({ length: 4 }, () => Ze), et = [
-	F.shadowsWeight,
-	F.highlightsWeight,
-	F.maskGreyFulcrum,
-	F.whiteFulcrum
-], tt = Array.from({ length: I }, () => [
+	P.shadowsWeight,
+	P.highlightsWeight,
+	P.maskGreyFulcrum,
+	P.whiteFulcrum
+], tt = Array.from({ length: F }, () => [
 	[-180, 180],
 	Ze,
 	Ze,
@@ -1419,23 +1419,23 @@ function ot(e, t, n) {
 	} : { ...n };
 }
 function st(e) {
-	return Object.values(P).find((t) => t === e) ?? L.formula;
+	return Object.values(N).find((t) => t === e) ?? I.formula;
 }
 function ct(e) {
-	let t = at(e, "sdMasks", et, Ye(L.masks)), n = at(e, "sdSlices", tt, Xe(L.slices)), r = e[V("sdVibrance")];
+	let t = at(e, "sdMasks", et, Ye(I.masks)), n = at(e, "sdSlices", tt, Xe(I.slices)), r = e[V("sdVibrance")];
 	return {
 		formula: st(e[V("sdFormula")]),
-		chroma: ot(e, "sdChroma", L.chroma),
-		vibrance: it(r) ? nt(r, Qe) : L.vibrance,
-		saturation: ot(e, "sdSaturation", L.saturation),
-		brilliance: ot(e, "sdBrilliance", L.brilliance),
+		chroma: ot(e, "sdChroma", I.chroma),
+		vibrance: it(r) ? nt(r, Qe) : I.vibrance,
+		saturation: ot(e, "sdSaturation", I.saturation),
+		brilliance: ot(e, "sdBrilliance", I.brilliance),
 		masks: t ? {
 			shadowsWeight: t[0],
 			highlightsWeight: t[1],
 			maskGreyFulcrum: t[2],
 			whiteFulcrum: t[3]
-		} : { ...L.masks },
-		slices: n ? Array.from({ length: I }, (e, t) => {
+		} : { ...I.masks },
+		slices: n ? Array.from({ length: F }, (e, t) => {
 			let r = 4 * t;
 			return {
 				hue: n[r],
@@ -1443,10 +1443,10 @@ function ct(e) {
 				saturation: n[r + 2],
 				brilliance: n[r + 3]
 			};
-		}) : L.slices.map((e) => ({ ...e }))
+		}) : I.slices.map((e) => ({ ...e }))
 	};
 }
-var lt = () => rt(L), W = (e) => ({
+var lt = () => rt(I), W = (e) => ({
 	global: 0,
 	shadows: 0,
 	midtones: 0,
@@ -1457,8 +1457,8 @@ var lt = () => rt(L), W = (e) => ({
 		id: "legacy",
 		label: "Basic colourfulness: legacy",
 		params: {
-			...L,
-			formula: P.jzazbz,
+			...I,
+			formula: N.jzazbz,
 			chroma: W({ global: .2 }),
 			saturation: W({
 				shadows: .1,
@@ -1471,7 +1471,7 @@ var lt = () => rt(L), W = (e) => ({
 		id: "natural-skin",
 		label: "Basic colourfulness: natural skin",
 		params: {
-			...L,
+			...I,
 			saturation: W({
 				global: .2,
 				shadows: .3,
@@ -1483,7 +1483,7 @@ var lt = () => rt(L), W = (e) => ({
 		id: "vibrant",
 		label: "Basic colourfulness: vibrant colours",
 		params: {
-			...L,
+			...I,
 			saturation: W({
 				global: .2,
 				shadows: .5,
@@ -1495,7 +1495,7 @@ var lt = () => rt(L), W = (e) => ({
 		id: "standard",
 		label: "Basic colourfulness: standard",
 		params: {
-			...L,
+			...I,
 			saturation: W({
 				global: .2,
 				shadows: .25,
@@ -1542,10 +1542,10 @@ var ht = [
 		label: "Masks"
 	}
 ], gt = [{
-	value: String(P.perceptual),
+	value: String(N.perceptual),
 	label: "Perceptual"
 }, {
-	value: String(P.jzazbz),
+	value: String(N.jzazbz),
 	label: "JzAzBz"
 }], _t = "Perceptual is gentle. JzAzBz is stronger and more subtractive, but heavy saturation can crush saturated blues toward black.", q = {
 	chroma: "Adds or removes colour at constant luminance (additive).",
@@ -1592,47 +1592,47 @@ var ht = [
 	}
 });
 function wt() {
-	let { Slider: e } = K.components, { Button: t, ColourMark: n, Field: r, Row: i, SegmentedControl: a, Section: o, Select: s, Stack: c } = K.ui, l = K.develop.useParamScope(), u = mt()((e) => e.tab), d = mt()((e) => e.slice), f = ct(l.getParams()), p = () => ct(l.getParams()), m = (e) => l.setParams(rt(e)), h = (e, t) => l.commit(`Saturation & Density: ${e}`, t ? { detail: t } : void 0), g = G.useRef(0), _ = (t, n, r, i, a, o, s = !1, c = "%") => /* @__PURE__ */ G.createElement(e, {
+	let { Slider: e } = K.components, { Button: t, ColourMark: n, Field: r, Row: i, SegmentedControl: a, Section: o, Select: s, Stack: c } = K.ui, l = K.develop.useParamScope(), u = mt()((e) => e.tab), d = mt()((e) => e.slice), f = ct(l.getParams()), p = () => ct(l.getParams()), m = (e) => l.setParams(rt(e)), h = (e, t) => l.commit(`Saturation & Density: ${e}`, t ? { detail: t } : void 0), g = G.useRef(0), _ = K.i18n.useT(), v = (t, n, r, i, a, o, s = !1, c = "%") => /* @__PURE__ */ G.createElement(e, {
 		key: `${t}-${a}`,
-		label: t,
+		label: _(t),
 		...r,
 		value: bt(n, r.step),
-		title: o,
+		title: o && _(o),
 		disabled: s,
 		onChange: (e) => {
 			g.current = e, m(i(e, p()));
 		},
 		onCommit: () => h(a, `${xt(a)} ${g.current}${c}`)
-	}), v = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Chroma", Y(f.chroma.global), J, (e, t) => Ct(t, "chroma", "global", e), "chroma", q.chroma), _("Vibrance", Y(f.vibrance), J, (e, t) => ({
+	}), y = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, v("Chroma", Y(f.chroma.global), J, (e, t) => Ct(t, "chroma", "global", e), "chroma", q.chroma), v("Vibrance", Y(f.vibrance), J, (e, t) => ({
 		...t,
 		vibrance: e / 100
-	}), "vibrance", q.vibrance), _("Saturation", Y(f.saturation.global), J, (e, t) => Ct(t, "saturation", "global", e), "saturation", q.saturation), _("Brilliance", Y(f.brilliance.global), J, (e, t) => Ct(t, "brilliance", "global", e), "brilliance", q.brilliance))), y = /* @__PURE__ */ G.createElement(c, { gap: 4 }, vt.map((e) => /* @__PURE__ */ G.createElement(o, {
+	}), "vibrance", q.vibrance), v("Saturation", Y(f.saturation.global), J, (e, t) => Ct(t, "saturation", "global", e), "saturation", q.saturation), v("Brilliance", Y(f.brilliance.global), J, (e, t) => Ct(t, "brilliance", "global", e), "brilliance", q.brilliance))), ee = /* @__PURE__ */ G.createElement(c, { gap: 4 }, vt.map((e) => /* @__PURE__ */ G.createElement(o, {
 		key: e.key,
-		title: e.title
-	}, /* @__PURE__ */ G.createElement(c, { gap: 2 }, yt.map((t) => _(t.label, Y(f[e.key][t.key]), J, (n, r) => Ct(r, e.key, t.key, n), `${e.key} ${t.key}`, q[e.key])))))), b = (e, t) => ({
+		title: _(e.title)
+	}, /* @__PURE__ */ G.createElement(c, { gap: 2 }, yt.map((t) => v(t.label, Y(f[e.key][t.key]), J, (n, r) => Ct(r, e.key, t.key, n), `${e.key} ${t.key}`, q[e.key])))))), b = (e, t) => ({
 		...e,
 		slices: e.slices.map((e, n) => n === d ? {
 			...e,
 			...t
 		} : e)
-	}), x = f.slices[d], S = ke[d], ee = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(i, {
+	}), x = f.slices[d], S = Ae[d], te = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(i, {
 		gap: 4,
 		wrap: !0
-	}, ke.map((e, r) => {
+	}, Ae.map((e, r) => {
 		let a = !St(f.slices[r]);
 		return /* @__PURE__ */ G.createElement(t, {
 			key: e,
 			size: "sm",
 			active: r === d,
 			"aria-pressed": r === d,
-			"aria-label": `${xt(e)}${a ? " (edited)" : ""}`,
-			title: xt(e),
+			"aria-label": a ? _("{name} (edited)", { name: _(xt(e)) }) : _(xt(e)),
+			title: _(xt(e)),
 			onClick: () => mt().getState().setSlice(r)
 		}, /* @__PURE__ */ G.createElement(i, {
 			gap: 4,
 			align: "center"
 		}, /* @__PURE__ */ G.createElement(n, {
-			colour: Be[r],
+			colour: Ve[r],
 			filled: r === d
 		}), a ? /* @__PURE__ */ G.createElement("span", { style: {
 			width: 4,
@@ -1641,65 +1641,71 @@ function wt() {
 			background: "currentColor",
 			display: "inline-block"
 		} }) : null));
-	})), /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Hue", x.hue, {
+	})), /* @__PURE__ */ G.createElement(c, { gap: 2 }, v("Hue", x.hue, {
 		min: -180,
 		max: 180,
 		step: 1,
 		defaultValue: 0
-	}, (e, t) => b(t, { hue: e }), `${S} hue`, "Turns this colour toward its neighbour, in degrees.", !1, "°"), _("Chroma", Y(x.chroma), J, (e, t) => b(t, { chroma: e / 100 }), `${S} chroma`, q.chroma), _("Saturation", Y(x.saturation), J, (e, t) => b(t, { saturation: e / 100 }), `${S} saturation`, q.saturation), _("Brilliance", Y(x.brilliance), J, (e, t) => b(t, { brilliance: e / 100 }), `${S} brilliance`, q.sliceBrilliance))), te = L.masks, C = (e, t) => ({
+	}, (e, t) => b(t, { hue: e }), `${S} hue`, "Turns this colour toward its neighbour, in degrees.", !1, "°"), v("Chroma", Y(x.chroma), J, (e, t) => b(t, { chroma: e / 100 }), `${S} chroma`, q.chroma), v("Saturation", Y(x.saturation), J, (e, t) => b(t, { saturation: e / 100 }), `${S} saturation`, q.saturation), v("Brilliance", Y(x.brilliance), J, (e, t) => b(t, { brilliance: e / 100 }), `${S} brilliance`, q.sliceBrilliance))), ne = I.masks, C = (e, t) => ({
 		...e,
 		masks: {
 			...e.masks,
 			...t
 		}
 	}), w = (e) => ({
-		min: F[e][0] * 100,
-		max: F[e][1] * 100,
+		min: P[e][0] * 100,
+		max: P[e][1] * 100,
 		step: e === "maskGreyFulcrum" ? .1 : 1,
-		defaultValue: Y(te[e])
-	}), T = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(r, { label: "Saturation formula" }, /* @__PURE__ */ G.createElement(s, {
-		ariaLabel: "Saturation formula",
-		title: _t,
+		defaultValue: Y(ne[e])
+	}), re = /* @__PURE__ */ G.createElement(c, { gap: 4 }, /* @__PURE__ */ G.createElement(r, { label: _("Saturation formula") }, /* @__PURE__ */ G.createElement(s, {
+		ariaLabel: _("Saturation formula"),
+		title: _(_t),
 		value: String(f.formula),
-		options: gt,
+		options: gt.map((e) => ({
+			...e,
+			label: _(e.label)
+		})),
 		onChange: (e) => {
 			m({
 				...p(),
 				formula: Number(e)
 			}), h("formula");
 		}
-	})), /* @__PURE__ */ G.createElement(o, { title: "Fall-off" }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Shadows", Y(f.masks.shadowsWeight), w("shadowsWeight"), (e, t) => C(t, { shadowsWeight: e / 100 }), "shadows fall-off", "How softly the shadows mask fades into the midtones."), _("Highlights", Y(f.masks.highlightsWeight), w("highlightsWeight"), (e, t) => C(t, { highlightsWeight: e / 100 }), "highlights fall-off", "How softly the highlights mask fades into the midtones."))), /* @__PURE__ */ G.createElement(o, { title: "Fulcrum" }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, _("Grey", Y(f.masks.maskGreyFulcrum), w("maskGreyFulcrum"), (e, t) => C(t, { maskGreyFulcrum: e / 100 }), "mask grey fulcrum", "Mask grey fulcrum: the grey level, as a percentage, that divides shadows from highlights in the masks."), _("White", f.masks.whiteFulcrum, {
-		min: F.whiteFulcrum[0],
-		max: F.whiteFulcrum[1],
+	})), /* @__PURE__ */ G.createElement(o, { title: _("Fall-off") }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, v("Shadows", Y(f.masks.shadowsWeight), w("shadowsWeight"), (e, t) => C(t, { shadowsWeight: e / 100 }), "shadows fall-off", "How softly the shadows mask fades into the midtones."), v("Highlights", Y(f.masks.highlightsWeight), w("highlightsWeight"), (e, t) => C(t, { highlightsWeight: e / 100 }), "highlights fall-off", "How softly the highlights mask fades into the midtones."))), /* @__PURE__ */ G.createElement(o, { title: _("Fulcrum") }, /* @__PURE__ */ G.createElement(c, { gap: 2 }, v("Grey", Y(f.masks.maskGreyFulcrum), w("maskGreyFulcrum"), (e, t) => C(t, { maskGreyFulcrum: e / 100 }), "mask grey fulcrum", "Mask grey fulcrum: the grey level, as a percentage, that divides shadows from highlights in the masks."), v("White", f.masks.whiteFulcrum, {
+		min: P.whiteFulcrum[0],
+		max: P.whiteFulcrum[1],
 		step: .1,
-		defaultValue: te.whiteFulcrum
-	}, (e, t) => C(t, { whiteFulcrum: e }), "white fulcrum", "White fulcrum: the white level, in EV, that the Perceptual formula measures brightness against. Not used by JzAzBz.", f.formula === P.jzazbz, " EV")))), E = l.maskId !== null, ne = (e) => mt().getState().setTab(e);
+		defaultValue: ne.whiteFulcrum
+	}, (e, t) => C(t, { whiteFulcrum: e }), "white fulcrum", "White fulcrum: the white level, in EV, that the Perceptual formula measures brightness against. Not used by JzAzBz.", f.formula === N.jzazbz, " EV")))), ie = l.maskId !== null, T = (e) => mt().getState().setTab(e), E = ht.map((e) => ({
+		...e,
+		label: _(e.label)
+	}));
 	return /* @__PURE__ */ G.createElement(c, {
 		gap: 6,
-		style: E ? void 0 : { padding: 12 }
+		style: ie ? void 0 : { padding: 12 }
 	}, /* @__PURE__ */ G.createElement(s, {
-		ariaLabel: "Saturation & Density preset",
+		ariaLabel: _("Saturation & Density preset"),
 		value: "",
-		placeholder: "Presets",
+		placeholder: _("Presets"),
 		options: ut.map((e) => ({
 			value: e.id,
-			label: e.label
+			label: _(e.label)
 		})),
 		onChange: (e) => {
 			let t = ut.find((t) => t.id === e);
 			t && (m(t.params), h("preset", t.label));
 		}
-	}), E ? /* @__PURE__ */ G.createElement(s, {
-		ariaLabel: "Saturation & Density tab",
+	}), ie ? /* @__PURE__ */ G.createElement(s, {
+		ariaLabel: _("Saturation & Density tab"),
 		value: u,
-		options: ht,
-		onChange: ne
+		options: E,
+		onChange: T
 	}) : /* @__PURE__ */ G.createElement(a, {
 		size: "sm",
 		value: u,
-		options: ht,
-		onChange: ne
-	}), u === "global" ? v : null, u === "tones" ? y : null, u === "slices" ? ee : null, u === "masks" ? T : null);
+		options: E,
+		onChange: T
+	}), u === "global" ? y : null, u === "tones" ? ee : null, u === "slices" ? te : null, u === "masks" ? re : null);
 }
 //#endregion
 //#region src/stage.ts
@@ -1724,8 +1730,8 @@ function Z(e) {
 	].map((t) => Tt(e[t])).join(", ")})`;
 }
 var Q = Tt, Et = "sdLut", Dt = (e) => 2 ** (13 - Math.floor(Math.log2(Math.max(...e)))), $ = Object.freeze({
-	jzazbz: Dt(De),
-	ucs: Dt(Oe)
+	jzazbz: Dt(Oe),
+	ucs: Dt(ke)
 });
 function Ot(e) {
 	if (e === 0 || !Number.isFinite(e)) return e;
@@ -1739,7 +1745,7 @@ function kt(e) {
 function At() {
 	let e = /* @__PURE__ */ new Float32Array(2048);
 	for (let t = 0; t < 512; t++) {
-		let [n, r] = kt(De[t] * $.jzazbz), [i, a] = kt(Oe[t] * $.ucs);
+		let [n, r] = kt(Oe[t] * $.jzazbz), [i, a] = kt(ke[t] * $.ucs);
 		e.set([
 			n,
 			r,
@@ -1755,9 +1761,9 @@ function At() {
 		version: 1
 	};
 }
-var jt = ne / E - re, Mt = E ** +ae, Nt = Q(Math.PI), Pt = Q(2 * Math.PI), Ft = `
+var jt = ie / re - T, Mt = re ** +ae, Nt = Q(Math.PI), Pt = Q(2 * Math.PI), Ft = `
 vec3 sdYrgFromLms(vec3 lms) {
-  float sdy = ${Q(x[0])} * lms.x + ${Q(x[1])} * lms.y;
+  float sdy = ${Q(b[0])} * lms.x + ${Q(b[1])} * lms.y;
   float a = lms.x + lms.y + lms.z;
   vec3 n = a == 0.0 ? vec3(0.0) : lms / a;
   vec3 rgb = ${Z(v)} * n;
@@ -1765,18 +1771,18 @@ vec3 sdYrgFromLms(vec3 lms) {
 }
 vec3 sdLmsFromYrg(vec3 yrg) {
   vec3 lms = ${Z(_)} * vec3(yrg.y, yrg.z, 1.0 - yrg.y - yrg.z);
-  float denom = ${Q(x[0])} * lms.x + ${Q(x[1])} * lms.y;
+  float denom = ${Q(b[0])} * lms.x + ${Q(b[1])} * lms.y;
   return lms * (denom == 0.0 ? 0.0 : yrg.x / denom);
 }
 
-// opacity_masks: shadows, midtones, highlights at pow(Y, ${Pe}),
+// opacity_masks: shadows, midtones, highlights at pow(Y, ${Fe}),
 // from the raw masks params (fall-offs, fulcrum). The exponents are clamped
 // where exp would overflow; the opacity there is 0 or 1 either way.
 vec3 sdOpacities(float x, vec4 masks) {
   float sw = 2.0 + 2.0 * masks.x;
   float hw = 2.0 + 2.0 * masks.y;
   float mw = sw * sw * hw * hw / (sw * sw + hw * hw);
-  float fulcrum = pow(max(masks.z, ${Q(Fe)}), ${Q(Pe)});
+  float fulcrum = pow(max(masks.z, ${Q(Ie)}), ${Q(Fe)});
   float offset = x - fulcrum;
   float norm = offset / fulcrum;
   float alpha = 1.0 / (1.0 + exp(clamp(norm * sw, -80.0, 80.0)));
@@ -1810,21 +1816,21 @@ float sdVector(float hue, float centre, float below, float above) {
 // The slices' weights at the input Yrg hue and chroma (model.ts sliceWeights):
 // red, yellow, green in \`lo\`, cyan, blue, magenta in \`hi\`, skin returned.
 float sdSliceWeights(float hue, float chroma, out vec3 lo, out vec3 hi) {
-  float skin = sdBump(abs(sdWrap(hue - ${Q(ze[6])})) / ${Q(We)})
-    * smoothstep(${Q(Ge[0])}, ${Q(Ge[1])}, chroma)
-    * (1.0 - smoothstep(${Q(Ge[2])}, ${Q(Ge[3])}, chroma));
-  float keep = smoothstep(${Q(Ue[0])}, ${Q(Ue[1])}, chroma) * (1.0 - skin);
-${Array.from({ length: 6 }, (e, t) => `  ${t < 3 ? `lo.${"xyz"[t]}` : `hi.${"xyz"[t - 3]}`} = sdVector(hue, ${Q(ze[t])}, ${Q(He[t][0])}, ${Q(He[t][1])}) * keep;`).join("\n")}
+  float skin = sdBump(abs(sdWrap(hue - ${Q(Be[6])})) / ${Q(Ge)})
+    * smoothstep(${Q(z[0])}, ${Q(z[1])}, chroma)
+    * (1.0 - smoothstep(${Q(z[2])}, ${Q(z[3])}, chroma));
+  float keep = smoothstep(${Q(We[0])}, ${Q(We[1])}, chroma) * (1.0 - skin);
+${Array.from({ length: 6 }, (e, t) => `  ${t < 3 ? `lo.${"xyz"[t]}` : `hi.${"xyz"[t - 3]}`} = sdVector(hue, ${Q(Be[t])}, ${Q(Ue[t][0])}, ${Q(Ue[t][1])}) * keep;`).join("\n")}
   return skin;
 }
 
 // gamut_check_Yrg: the chroma clipped so rg stays inside Yrg's triangle.
 float sdGamutCheckYrg(float c, vec2 hue) {
-  vec2 rg = c * hue + vec2(${Q(S[0])}, ${Q(S[1])});
+  vec2 rg = c * hue + vec2(${Q(x[0])}, ${Q(x[1])});
   float m = c;
-  if (rg.x < 0.0) m = min(${Q(-S[0])} / hue.x, m);
-  if (rg.y < 0.0) m = min(${Q(-S[1])} / hue.y, m);
-  if (rg.x + rg.y > 1.0) m = min(${Q(1 - S[0] - S[1])} / (hue.x + hue.y), m);
+  if (rg.x < 0.0) m = min(${Q(-x[0])} / hue.x, m);
+  if (rg.y < 0.0) m = min(${Q(-x[1])} / hue.y, m);
+  if (rg.x + rg.y > 1.0) m = min(${Q(1 - x[0] - x[1])} / (hue.x + hue.y), m);
   return m;
 }
 
@@ -1895,19 +1901,19 @@ float sdPowPrecise(float v, float y) {
   return sdExp2(l.x * y + l.y * y);
 }
 float sdPqForward(float lms) {
-  float x = lms > 0.0 ? sdPowPrecise(lms / 10000.0, ${Q(ie)}) : 0.0;
-  float u = ${Q(jt)} * x / (1.0 + ${Q(re)} * x);
+  float x = lms > 0.0 ? sdPowPrecise(lms / 10000.0, ${Q(E)}) : 0.0;
+  float u = ${Q(jt)} * x / (1.0 + ${Q(T)} * x);
   return ${Q(Mt)} * sdExp2(${Q(ae / Math.LN2)} * sdLog1p(u));
 }
 float sdPqInverse(float pq) {
   if (!(pq > ${Q(Mt)})) return 0.0;
   vec2 l = sdLog2Split(pq * ${Q(1 / Mt)});
   float u = sdExpm1(l.x * ${Q(Math.LN2 / ae)} + l.y * ${Q(Math.LN2 / ae)});
-  float denom = ${Q(jt)} - ${Q(re)} * u;
-  return denom > 0.0 ? 10000.0 * sdPowPrecise(u / denom, ${Q(1 / ie)}) : 0.0;
+  float denom = ${Q(jt)} - ${Q(T)} * u;
+  return denom > 0.0 ? 10000.0 * sdPowPrecise(u / denom, ${Q(1 / E)}) : 0.0;
 }
 vec3 sdJzazbz(vec3 xyz) {
-  vec3 xp = vec3(${Q(w)} * xyz.x - ${Q(w - 1)} * xyz.z, ${Q(T)} * xyz.y - ${Q(T - 1)} * xyz.x, xyz.z);
+  vec3 xp = vec3(${Q(C)} * xyz.x - ${Q(C - 1)} * xyz.z, ${Q(w)} * xyz.y - ${Q(w - 1)} * xyz.x, xyz.z);
   vec3 lms = ${Z(se)} * xp;
   vec3 iab = ${Z(ce)} * vec3(sdPqForward(lms.x), sdPqForward(lms.y), sdPqForward(lms.z));
   return vec3(max(${Q(1 + D)} * iab.x / (1.0 + ${Q(D)} * iab.x) - ${Q(oe)}, 0.0), iab.y, iab.z);
@@ -1917,8 +1923,8 @@ vec3 sdJzazbzToXyz(vec3 jab) {
   iz = max(iz / (${Q(1 + D)} - ${Q(D)} * iz), 0.0);
   vec3 pq = max(${Z(le)} * vec3(iz, jab.y, jab.z), vec3(0.0));
   vec3 xp = ${Z(ue)} * vec3(sdPqInverse(pq.x), sdPqInverse(pq.y), sdPqInverse(pq.z));
-  float sdx = (xp.x + ${Q(w - 1)} * xp.z) / ${Q(w)};
-  return vec3(sdx, (xp.y + ${Q(T - 1)} * sdx) / ${Q(T)}, xp.z);
+  float sdx = (xp.x + ${Q(C - 1)} * xp.z) / ${Q(C)};
+  return vec3(sdx, (xp.y + ${Q(w - 1)} * sdx) / ${Q(w)}, xp.z);
 }
 
 // The JzAzBz saturation and brilliance rotation of the J, C plane by T =
@@ -1960,8 +1966,8 @@ float sdPow(float x, float y) {
   return x > 0.0 ? pow(x, y) : 0.0;
 }
 float sdLStar(float sdy) {
-  float yHat = sdPow(sdy, ${Q(me)});
-  return ${Q(O)} * yHat / (yHat + ${Q(he)});
+  float yHat = sdPow(sdy, ${Q(he)});
+  return ${Q(pe)} * yHat / (yHat + ${Q(ge)});
 }
 float sdSignedFloor(float d) {
   return d >= 0.0 ? max(${Q(fe)}, d) : min(${Q(-fe)}, d);
@@ -1971,29 +1977,29 @@ vec3 sdUcsJch(vec3 xyz, float lWhite, out vec2 dir) {
   vec3 p = max(xyz, vec3(0.0));
   float sum = p.x + p.y + p.z;
   vec2 xy = sum > 0.0 ? p.xy / sum : vec2(${Q(de[0])}, ${Q(de[1])});
-  vec3 uvd = ${X(xe)} * xy.x + ${X(Se)} * xy.y + ${X(Ce)};
+  vec3 uvd = ${X(Se)} * xy.x + ${X(Ce)} * xy.y + ${X(we)};
   vec2 uv = uvd.xy / sdSignedFloor(uvd.z);
-  vec2 star = vec2(${Q(A[0])}, ${Q(A[1])}) * uv / (abs(uv) + vec2(${Q(j[0])}, ${Q(j[1])}));
-  vec2 prime = vec2(${Q(M[0])} * star.x + ${Q(M[1])} * star.y, ${Q(M[2])} * star.x + ${Q(M[3])} * star.y);
+  vec2 star = vec2(${Q(k[0])}, ${Q(k[1])}) * uv / (abs(uv) + vec2(${Q(A[0])}, ${Q(A[1])}));
+  vec2 prime = vec2(${Q(j[0])} * star.x + ${Q(j[1])} * star.y, ${Q(j[2])} * star.x + ${Q(j[3])} * star.y);
   float lStar = sdLStar(p.y);
   float m2 = dot(prime, prime);
   dir = m2 > 0.0 ? prime / sqrt(m2) : vec2(1.0, 0.0);
-  return vec3(lStar / lWhite, ${Q(_e)} * sdPow(lStar, ${Q(ve)}) * sdPow(m2, ${Q(ye)}) / lWhite, sdAtan2(prime.y, prime.x));
+  return vec3(lStar / lWhite, ${Q(ve)} * sdPow(lStar, ${Q(ye)}) * sdPow(m2, ${Q(be)}) / lWhite, sdAtan2(prime.y, prime.x));
 }
 // J, C and the hue's cos and sin back to XYZ D65.
 vec3 sdUcsXyz(vec2 jc, vec2 dir, float lWhite) {
-  float lStar = clamp(jc.x * lWhite, 0.0, ${Q(pe)});
-  float m = lStar != 0.0 ? sdPow(jc.y * lWhite / (${Q(_e)} * pow(lStar, ${Q(ve)})), ${Q(be)}) : 0.0;
+  float lStar = clamp(jc.x * lWhite, 0.0, ${Q(me)});
+  float m = lStar != 0.0 ? sdPow(jc.y * lWhite / (${Q(ve)} * pow(lStar, ${Q(ye)})), ${Q(xe)}) : 0.0;
   vec2 prime = m * dir;
-  vec2 star = vec2(${Q(N[0])} * prime.x + ${Q(N[1])} * prime.y, ${Q(N[2])} * prime.x + ${Q(N[3])} * prime.y);
-  vec2 uv = -vec2(${Q(j[0])}, ${Q(j[1])}) * star / (abs(star) - vec2(${Q(A[0])}, ${Q(A[1])}));
-  vec3 xyd = ${X(we)} * uv.x + ${X(Te)} * uv.y + ${X(Ee)};
+  vec2 star = vec2(${Q(M[0])} * prime.x + ${Q(M[1])} * prime.y, ${Q(M[2])} * prime.x + ${Q(M[3])} * prime.y);
+  vec2 uv = -vec2(${Q(A[0])}, ${Q(A[1])}) * star / (abs(star) - vec2(${Q(k[0])}, ${Q(k[1])}));
+  vec3 xyd = ${X(Te)} * uv.x + ${X(Ee)} * uv.y + ${X(De)};
   vec2 xy = xyd.xy / sdSignedFloor(xyd.z);
-  float sdy = sdPow(${Q(he)} * lStar / (${Q(O)} - lStar), ${Q(ge)});
+  float sdy = sdPow(${Q(ge)} * lStar / (${Q(pe)} - lStar), ${Q(_e)});
   return xy.y == 0.0 ? vec3(0.0) : vec3(sdy * xy.x / xy.y, sdy, sdy * (1.0 - xy.x - xy.y) / xy.y);
 }
 float sdBrightness(float j, float c) {
-  return j * (sdPow(c, ${Q(k)}) + 1.0);
+  return j * (sdPow(c, ${Q(O)}) + 1.0);
 }
 // The UCS saturation and brilliance rotation in the C, B plane: chroma and
 // brightness after it. A pixel without chroma has no direction to turn in,
@@ -2018,35 +2024,35 @@ vec2 sdUcsRotate(float c, float b, float sat, float bril) {
 // the chroma of saturation alone, scales Ŷ; chroma keeps its ratio to
 // lightness.
 vec2 sdUcsBrilliance(vec2 cb, vec2 satOnly, float lWhite) {
-  float satHcb = sdPow(satOnly.x, ${Q(k)}) + 1.0;
-  float lSat = min(satOnly.y / satHcb * lWhite, ${Q(pe)});
+  float satHcb = sdPow(satOnly.x, ${Q(O)}) + 1.0;
+  float lSat = min(satOnly.y / satHcb * lWhite, ${Q(me)});
   float lBril = cb.y / satHcb * lWhite;
-  float j = ${Q(O)} * lBril / (${Q(O)} - lSat + lBril) / lWhite;
-  float rotatedJ = cb.y / (sdPow(cb.x, ${Q(k)}) + 1.0);
+  float j = ${Q(pe)} * lBril / (${Q(pe)} - lSat + lBril) / lWhite;
+  float rotatedJ = cb.y / (sdPow(cb.x, ${Q(O)}) + 1.0);
   float c = rotatedJ > 0.0 ? cb.x * j / rotatedJ : 0.0;
   return vec2(c, sdBrightness(j, c));
 }
 // The UCS gamut mapping: saturation soft-clipped at constant brightness
 // against the boundary the LUT's colourfulness gives at the hue.
 vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
-  float j = cb.y / (sdPow(cb.x, ${Q(k)}) + 1.0);
-  float maxChroma = ${Q(_e)} * sdPow(j * lWhite, ${Q(ve)}) * sdPow(maxM2, ${Q(ye)}) / lWhite;
+  float j = cb.y / (sdPow(cb.x, ${Q(O)}) + 1.0);
+  float maxChroma = ${Q(ve)} * sdPow(j * lWhite, ${Q(ye)}) * sdPow(maxM2, ${Q(be)}) / lWhite;
   float boundaryB = sdBrightness(j, maxChroma);
   float boundaryS = boundaryB > 0.0 ? maxChroma / boundaryB : 0.0;
   float s = sdSoftClip(cb.y > 0.0 ? cb.x / cb.y : 0.0, 0.8 * boundaryS, boundaryS);
   float c = s * cb.y;
-  return sdUcsXyz(vec2(cb.y / (sdPow(c, ${Q(k)}) + 1.0), c), dir, lWhite);
+  return sdUcsXyz(vec2(cb.y / (sdPow(c, ${Q(O)}) + 1.0), c), dir, lWhite);
 }
 `, It = `
 {
   if (sdActive != 0) {
     vec3 sdRgb = max(${Z(d)} * lin, vec3(0.0));
     vec3 sdYrg = sdYrgFromLms(${Z(y)} * sdRgb);
-    vec2 sdRg = sdYrg.yz - vec2(${Q(S[0])}, ${Q(S[1])});
+    vec2 sdRg = sdYrg.yz - vec2(${Q(x[0])}, ${Q(x[1])});
     float sdC = length(sdRg);
     vec2 sdHue = sdC != 0.0 ? sdRg / sdC : vec2(1.0, 0.0);
     float sdY = max(sdYrg.x, 0.0);
-    vec3 sdOp = sdOpacities(sdPow(sdY, ${Q(Pe)}), sdMasks);
+    vec3 sdOp = sdOpacities(sdPow(sdY, ${Q(Fe)}), sdMasks);
 
     vec3 sdWlo;
     vec3 sdWhi;
@@ -2061,11 +2067,11 @@ vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
     float sdBoost = sdChroma.x + dot(sdChroma.yzw, sdOp) + sdK.y;
     float sdVib = sdVibrance != 0.0 ? sdVibrance * (1.0 - sdPow(sdC, abs(sdVibrance))) : 0.0;
     sdC = sdGamutCheckYrg(sdC * max(1.0 + sdBoost + sdVib, 0.0), sdHue);
-    vec3 sdXyz = ${Z(g)} * sdLmsFromYrg(vec3(sdY, sdC * sdHue + vec2(${Q(S[0])}, ${Q(S[1])})));
+    vec3 sdXyz = ${Z(g)} * sdLmsFromYrg(vec3(sdY, sdC * sdHue + vec2(${Q(x[0])}, ${Q(x[1])})));
 
     float sdSat = sdSaturation.x + dot(sdSaturation.yzw, sdOp) + sdK.z;
     float sdBril = sdBrilliance.x + dot(sdBrilliance.yzw, sdOp) + sdK.w;
-    if (sdFormula == ${P.jzazbz}) {
+    if (sdFormula == ${N.jzazbz}) {
       vec3 sdJab = sdJzazbz(sdXyz);
       float sdH = sdAtan2(sdJab.z, sdJab.y);
       float sdCz = length(sdJab.yz);
@@ -2085,7 +2091,7 @@ vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
       float sdMax = sdLutValue(texelFetch(sdLut, ivec2(int(sdQ.x), 0), 0).zw, texelFetch(sdLut, ivec2(int(sdQ.y), 0), 0).zw, sdQ, ${Q(1 / $.ucs)});
       sdXyz = sdUcsGamut(sdCb, sdDir, sdMax, sdLw);
     }
-    lin = ${Z(f)} * max(${Z(b)} * sdXyz, vec3(0.0));
+    lin = ${Z(f)} * max(${Z(ee)} * sdXyz, vec3(0.0));
   }
 }
 `, Lt = {
@@ -2141,7 +2147,7 @@ vec3 sdUcsGamut(vec2 cb, vec2 dir, float maxM2, float lWhite) {
 	sdSlices: "colour slices"
 }, Bt = (e) => Object.fromEntries(Object.entries(e).map(([e, t]) => [`${B}.${e}`, t]));
 function Vt() {
-	let e = rt(L);
+	let e = rt(I);
 	return Je.map((t) => {
 		let n = e[V(t)], r = zt[t], i = Lt[t], a = Rt[t], o = a ? { display: a } : {};
 		return t === "sdActive" ? {
@@ -2161,7 +2167,7 @@ function Vt() {
 		} : t === "sdSlices" ? {
 			key: t,
 			glslType: "vec4",
-			length: I,
+			length: F,
 			default: n,
 			label: r
 		} : {
@@ -2193,7 +2199,7 @@ function Ht() {
 		presetScope: "global",
 		mask: { maskable: !0 },
 		dormantWhen: { sdActive: 0 },
-		deriveUniforms: (e) => ({ sdActive: +!Ne(ct(Bt(e))) })
+		deriveUniforms: (e) => ({ sdActive: +!Pe(ct(Bt(e))) })
 	};
 }
 //#endregion
